@@ -10,6 +10,22 @@ import { Pagination } from "./Pagination";
 
 const PAGE_SIZE = 5;
 
+// Mengubah ISO date menjadi YYYY-MM-DD berdasarkan waktu WIB
+function getWIBDate(dateString: string): string {
+  if (!dateString) return "";
+
+  const date = new Date(dateString);
+
+  if (Number.isNaN(date.getTime())) return "";
+
+  return new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Jakarta",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(date);
+}
+
 export function Tournament() {
   const [search, setSearch] = useState("");
   const [status, setStatus] = useState("all");
@@ -18,7 +34,6 @@ export function Tournament() {
   const [toDate, setToDate] = useState("");
   const [page, setPage] = useState(1);
 
-  // Mengambil data dari API
   const {
     data: tournaments = [],
     isError,
@@ -28,28 +43,37 @@ export function Tournament() {
     queryFn: getTournaments,
   });
 
-  // Memfilter turnamen berdasarkan input pengguna
+  // Daftar kategori usia dari data backend
+  const ageCategories = useMemo(() => {
+    return Array.from(
+      new Set(
+        tournaments.flatMap((tournament) =>
+          (tournament.kelas_turnamen ?? [])
+            .map((kelas) => kelas.kategori_usia)
+            .filter(Boolean)
+        )
+      )
+    ).sort();
+  }, [tournaments]);
+
+  // Filter turnamen
   const filteredTournaments = useMemo(() => {
     return tournaments.filter((tournament) => {
-      const matchSearch = tournament.nama
+      const matchSearch = (tournament.nama ?? "")
         .toLowerCase()
         .includes(search.toLowerCase().trim());
 
       const matchStatus =
         status === "all" || tournament.status === status;
 
-      // Kategori diambil dari kelas_turnamen
+      // Kategori berdasarkan sektor atau kategori usia
       const matchCategory =
         category === "all" ||
         tournament.kelas_turnamen?.some((kelas) => {
-          const sektor = kelas.sektor.toLowerCase();
-          const kategoriUsia = kelas.kategori_usia
-            .toLowerCase()
-            .replace(/[\s_]+/g, "-");
+          const sektor = (kelas.sektor ?? "").toLowerCase();
+          const kategoriUsia = (kelas.kategori_usia ?? "").toLowerCase();
 
-          const categoryValue = category
-            .toLowerCase()
-            .replace(/[\s_]+/g, "-");
+          const categoryValue = category.toLowerCase();
 
           const sektorMap: Record<string, string> = {
             ms: "tunggal-putra",
@@ -59,21 +83,29 @@ export function Tournament() {
             xd: "ganda-campuran",
           };
 
+          const normalizedSektor = sektor
+            .replace(/[\s_]+/g, "-");
+
+          const normalizedCategory = categoryValue
+            .replace(/[\s_]+/g, "-");
+
           return (
-            sektor === categoryValue ||
-            sektorMap[sektor] === categoryValue ||
+            normalizedSektor === normalizedCategory ||
+            sektorMap[sektor] === normalizedCategory ||
             kategoriUsia === categoryValue
           );
         });
 
-      // Bandingkan tanggal dalam format YYYY-MM-DD
+      // Tanggal pelaksanaan dalam WIB
+      const tanggalMulai = getWIBDate(tournament.tanggal_mulai);
+      const tanggalBerakhir = getWIBDate(tournament.tanggal_berakhir);
+
+      // Turnamen harus beririsan dengan rentang tanggal yang dipilih
       const matchFromDate =
-        !fromDate ||
-        tournament.tanggal_berakhir.slice(0, 10) >= fromDate;
+        !fromDate || tanggalBerakhir >= fromDate;
 
       const matchToDate =
-        !toDate ||
-        tournament.tanggal_mulai.slice(0, 10) <= toDate;
+        !toDate || tanggalMulai <= toDate;
 
       return (
         matchSearch &&
@@ -92,7 +124,7 @@ export function Tournament() {
     toDate,
   ]);
 
-  // Menghitung jumlah halaman
+  // Pagination
   const totalPages = Math.max(
     1,
     Math.ceil(filteredTournaments.length / PAGE_SIZE)
@@ -106,7 +138,7 @@ export function Tournament() {
     startIndex + PAGE_SIZE
   );
 
-  // Mengubah filter sekaligus kembali ke halaman pertama
+  // Reset halaman ketika filter berubah
   const handleSearch = (value: string) => {
     setSearch(value);
     setPage(1);
@@ -142,6 +174,7 @@ export function Tournament() {
             category={category}
             fromDate={fromDate}
             toDate={toDate}
+            ageCategories={ageCategories}
             onSearchChange={handleSearch}
             onStatusChange={handleStatus}
             onCategoryChange={handleCategory}

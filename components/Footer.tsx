@@ -13,10 +13,6 @@ export function Footer() {
                         </p>
 
                         <div className="mt-6 flex flex-wrap gap-3">
-                            <a href="/wasit/daftar" className="inline-flex h-10 items-center justify-center rounded-full bg-white px-6 text-xs font-semibold text-[#894949] transition hover:bg-white/85 sm:text-sm">
-                                Daftar Jadi Wasit
-                            </a>
-
                             <a href="/login" className="inline-flex h-10 items-center justify-center rounded-full bg-white/15 px-6 text-xs font-semibold text-white transition hover:bg-white/25 sm:text-sm">
                                 Masuk
                             </a>

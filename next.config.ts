@@ -9,7 +9,7 @@ const nextConfig: NextConfig = {
       { protocol: "https", hostname: "golfellasindonesia.com" },
       { protocol: "https", hostname: "imgx.sonora.id" },
       { protocol: "https", hostname: "imgsrv2.voi.id"},
-      { protocol: "http", hostname: "localhost", port: "1337", pathname: "/images/**"}
+      { protocol: "http", hostname: "localhost", port: "1337", pathname: "/**"}
     ],
   },
 };

@@ -4,29 +4,32 @@ import { SlLocationPin } from "react-icons/sl";
 import { GoPeople } from "react-icons/go";
 import { BsCoin } from "react-icons/bs";
 import { IoMdCheckmarkCircleOutline } from "react-icons/io";
-import { Tournament } from "@/lib/tournaments";
 
-interface RegistrationSidebarProps {tournament: Tournament}
+import { type TurnamenApi, getTournamentImageUrl } from "@/lib/tournamentsApi";
+
+interface RegistrationSidebarProps {
+  tournament: TurnamenApi;
+}
 
 export function RegistrationSidebar({ tournament }: RegistrationSidebarProps) {
+  const imageUrl = getTournamentImageUrl(tournament.gambar);
+
   const eventInfo = [
     {
       icon: <MdOutlineCalendarMonth size={18} />,
-      text: tournament.date,
+      text: `${tournament.tanggal_mulai} - ${tournament.tanggal_berakhir}`,
     },
     {
       icon: <SlLocationPin size={18} />,
-      text: tournament.location,
+      text: tournament.alamat || tournament.venue,
     },
     {
       icon: <GoPeople size={18} />,
-      text: tournament.registration?.region
-        ? `Peserta dari ${tournament.registration.region}`
-        : "Peserta sesuai kategori turnamen",
+      text: "Peserta sesuai kategori turnamen",
     },
     {
       icon: <BsCoin size={18} />,
-      text: tournament.classes?.length
+      text: tournament.kelas_turnamen.length
         ? "Biaya pendaftaran tersedia pada kategori pertandingan"
         : "Biaya pendaftaran mengikuti ketentuan turnamen",
     },
@@ -50,7 +53,16 @@ export function RegistrationSidebar({ tournament }: RegistrationSidebarProps) {
     <aside className="space-y-4">
       <div className="rounded-[12px] border border-[#D5DCE2] bg-white p-4 shadow-sm">
         <div className="flex h-[125px] items-center justify-center overflow-hidden rounded-[8px] border border-[#DDE3E8]">
-          <Image src={tournament.image} alt={tournament.name} width={280} height={125} className="h-full w-full object-contain" />
+          {imageUrl && (
+            <Image
+              src={imageUrl}
+              alt={tournament.nama}
+              width={280}
+              height={125}
+              unoptimized
+              className="h-full w-full object-contain"
+            />
+          )}
         </div>
 
         <h2 className="mt-4 text-[17px] font-bold text-[#53697D]">
@@ -60,13 +72,9 @@ export function RegistrationSidebar({ tournament }: RegistrationSidebarProps) {
         <div className="mt-4 space-y-3">
           {eventInfo.map((item, index) => (
             <div key={index} className="flex items-center gap-3 text-[#66798A]">
-              <span className="shrink-0 text-[#E50909]">
-                {item.icon}
-              </span>
+              <span className="shrink-0 text-[#E50909]">{item.icon}</span>
 
-              <p className="text-[11px] leading-[1.4]">
-                {item.text}
-              </p>
+              <p className="text-[11px] leading-[1.4]">{item.text}</p>
             </div>
           ))}
         </div>
@@ -78,7 +86,8 @@ export function RegistrationSidebar({ tournament }: RegistrationSidebarProps) {
             </span>
 
             <p className="text-[11px] leading-[1.45] text-[#E50909]">
-              Pendaftaran hanya dapat dilakukan melalui form ini. Pastikan data yang diisi sudah benar dan lengkap.
+              Pendaftaran hanya dapat dilakukan melalui form ini. Pastikan data
+              yang diisi sudah benar dan lengkap.
             </p>
           </div>
         </div>
@@ -92,11 +101,12 @@ export function RegistrationSidebar({ tournament }: RegistrationSidebarProps) {
         <div className="mt-5 space-y-3">
           {documents.map((item) => (
             <div key={item} className="flex items-center gap-2.5">
-              <IoMdCheckmarkCircleOutline size={17} className="shrink-0 text-[#E50909]" />
+              <IoMdCheckmarkCircleOutline
+                size={17}
+                className="shrink-0 text-[#E50909]"
+              />
 
-              <p className="text-[10px] leading-[1.4] text-[#66798A]">
-                {item}
-              </p>
+              <p className="text-[10px] leading-[1.4] text-[#66798A]">{item}</p>
             </div>
           ))}
         </div>
@@ -108,7 +118,8 @@ export function RegistrationSidebar({ tournament }: RegistrationSidebarProps) {
             </span>
 
             <p className="text-[11px] leading-[1.45] text-[#E50909]">
-              Pastikan file yang diunggah dalam format JPG/PNG/PDF dengan ukuran maksimal 2MB per file.
+              Pastikan file yang diunggah dalam format JPG/PNG/PDF dengan ukuran
+              maksimal 2MB per file.
             </p>
           </div>
         </div>
@@ -126,9 +137,7 @@ export function RegistrationSidebar({ tournament }: RegistrationSidebarProps) {
                 {index + 1}
               </span>
 
-              <p className="text-[10px] leading-[1.4] text-[#66798A]">
-                {item}
-              </p>
+              <p className="text-[10px] leading-[1.4] text-[#66798A]">{item}</p>
             </div>
           ))}
         </div>

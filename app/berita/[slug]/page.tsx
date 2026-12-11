@@ -7,10 +7,7 @@ import { fetchArticleBySlug, fetchArticles } from "@/lib/articleApi";
 
 const SIDEBAR_PAGE_SIZE = 4;
 
-export default async function NewsDetailPage({
-  params,
-  searchParams,
-}: {
+export default async function NewsDetailPage({ params, searchParams }: {
   params: Promise<{ slug: string }>;
   searchParams: Promise<{ page?: string }>;
 }) {

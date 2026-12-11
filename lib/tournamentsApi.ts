@@ -6,15 +6,23 @@ const API_URL = (
 export type KelasTurnamenApi = {
   id: number;
   turnamen_id: number;
-  sektor: "MS" | "WS" | "MD" | "WD" | "XD";
+  sektor:
+    | "Tunggal Putra"
+    | "Tunggal Putri"
+    | "Ganda Putra"
+    | "Ganda Putri"
+    | "Ganda Campuran";
   kategori_usia: string;
   harga: number;
 };
 
 export type TurnamenStatus =
   | "akan_datang"
+  | "pendaftaran"
+  | "pendaftaran_ditutup"
   | "berlangsung"
-  | "selesai";
+  | "selesai"
+  | "dibatalkan";
 
 export type TurnamenApi = {
   id: number;
