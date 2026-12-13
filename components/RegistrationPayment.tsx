@@ -168,9 +168,6 @@ export function RegistrationPayment({
 
     try {
       let currentPaymentId = paymentId;
-
-      // Buat pembayaran hanya jika belum pernah dibuat.
-      // Jika upload bukti sebelumnya gagal, gunakan ID pembayaran yang sama.
       if (!currentPaymentId) {
         const paymentResult = await createPayment(
           tournament.id,

@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
@@ -72,23 +71,14 @@ interface MatchData {
   games: GamePertandingan[];
 }
 
-const API_URL =
-  process.env.NEXT_PUBLIC_API_URL || "http://localhost:1337";
+const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:1337";
 
 const getPlayerName = (players: Peserta[]) => {
   if (!players?.length) return "Menunggu pemain";
 
   return players
-    .sort(
-      (a, b) =>
-        (a.urutan_pemain ?? 0) - (b.urutan_pemain ?? 0),
-    )
-    .map(
-      (player) =>
-        player.nama_panggilan ||
-        player.nama_lengkap ||
-        "Pemain",
-    )
+    .sort((a, b) => (a.urutan_pemain ?? 0) - (b.urutan_pemain ?? 0))
+    .map((player) => player.nama_panggilan || player.nama_lengkap || "Pemain")
     .join(" / ");
 };
 
@@ -105,26 +95,16 @@ const getRoundLabel = (round: string) => {
   return labels[round] || round;
 };
 
-const getGameWins = (
-  games: GamePertandingan[],
-) => {
+const getGameWins = (games: GamePertandingan[]) => {
   let score1 = 0;
   let score2 = 0;
 
   games.forEach((game) => {
-    const highest = Math.max(
-      game.skor_peserta1,
-      game.skor_peserta2,
-    );
+    const highest = Math.max(game.skor_peserta1, game.skor_peserta2);
 
-    const difference = Math.abs(
-      game.skor_peserta1 - game.skor_peserta2,
-    );
+    const difference = Math.abs(game.skor_peserta1 - game.skor_peserta2);
 
-    if (
-      highest >= 21 &&
-      (highest === 30 || difference >= 2)
-    ) {
+    if (highest >= 21 && (highest === 30 || difference >= 2)) {
       if (game.skor_peserta1 > game.skor_peserta2) {
         score1++;
       } else {
@@ -153,9 +133,7 @@ const formatDateTab = (date: string) => {
     .toUpperCase();
 };
 
-export function TournamentMatch({
-  tournamentId,
-}: TournamentMatchProps) {
+export function TournamentMatch({ tournamentId }: TournamentMatchProps) {
   const [matches, setMatches] = useState<MatchData[]>([]);
   const [search, setSearch] = useState("");
   const [selectedDate, setSelectedDate] = useState("");
@@ -169,7 +147,6 @@ export function TournamentMatch({
       setLoading(true);
       setError("");
 
-      // Ambil seluruh kelas milik turnamen
       const kelasResponse = await fetch(
         `${API_URL}/turnamen/${tournamentId}/kelas-turnamen`,
         { cache: "no-store" },
@@ -181,17 +158,15 @@ export function TournamentMatch({
 
       const kelasResult = await kelasResponse.json();
 
-      const kelasList: KelasTurnamen[] =
-        Array.isArray(kelasResult)
-          ? kelasResult
-          : kelasResult.data || [];
+      const kelasList: KelasTurnamen[] = Array.isArray(kelasResult)
+        ? kelasResult
+        : kelasResult.data || [];
 
       if (!kelasList.length) {
         setMatches([]);
         return;
       }
 
-      // Ambil pertandingan untuk setiap kelas
       const responses = await Promise.all(
         kelasList.map(async (kelas) => {
           const response = await fetch(
@@ -200,9 +175,7 @@ export function TournamentMatch({
           );
 
           if (!response.ok) {
-            throw new Error(
-              `Gagal mengambil pertandingan kelas ${kelas.id}`,
-            );
+            throw new Error(`Gagal mengambil pertandingan kelas ${kelas.id}`);
           }
 
           const result = await response.json();
@@ -217,15 +190,9 @@ export function TournamentMatch({
       const mappedMatches: MatchData[] = responses.flatMap(
         ({ kelas, pertandingan }) =>
           (pertandingan as Pertandingan[])
-            // Hanya tampilkan pertandingan yang sudah dipublikasikan
-            .filter(
-              (item) =>
-                item.status_publikasi === "published",
-            )
+            .filter((item) => item.status_publikasi === "published")
             .map((item) => {
-              const games = [
-                ...(item.game_pertandingan || []),
-              ].sort(
+              const games = [...(item.game_pertandingan || [])].sort(
                 (a, b) => a.nomor_game - b.nomor_game,
               );
 
@@ -242,9 +209,7 @@ export function TournamentMatch({
                 player2Id: item.peserta2_pendaftaran_id,
                 category: `${kelas.sektor} • ${kelas.kategori_usia}`,
                 round: getRoundLabel(item.babak),
-                court:
-                  item.lapangan_id?.nama_lapangan ||
-                  "Belum ditentukan",
+                court: item.lapangan_id?.nama_lapangan || "Belum ditentukan",
                 date: item.tanggal_pertandingan || "",
                 time: item.waktu_pertandingan || "",
                 status: item.status_pertandingan,
@@ -254,12 +219,8 @@ export function TournamentMatch({
       );
 
       mappedMatches.sort((a, b) => {
-        const dateA = a.date
-          ? new Date(a.date).getTime()
-          : 0;
-        const dateB = b.date
-          ? new Date(b.date).getTime()
-          : 0;
+        const dateA = a.date ? new Date(a.date).getTime() : 0;
+        const dateB = b.date ? new Date(b.date).getTime() : 0;
 
         return dateA - dateB;
       });
@@ -268,9 +229,7 @@ export function TournamentMatch({
     } catch (err) {
       console.error("FETCH MATCH ERROR:", err);
       setError(
-        err instanceof Error
-          ? err.message
-          : "Gagal mengambil pertandingan",
+        err instanceof Error ? err.message : "Gagal mengambil pertandingan",
       );
     } finally {
       setLoading(false);
@@ -281,27 +240,18 @@ export function TournamentMatch({
     fetchMatches();
   }, [fetchMatches]);
 
-  // Daftar tanggal pertandingan dari backend
   const dates = useMemo(() => {
     const uniqueDates = Array.from(
-      new Set(
-        matches
-          .filter((match) => match.date)
-          .map((match) => match.date),
-      ),
+      new Set(matches.filter((match) => match.date).map((match) => match.date)),
     );
 
     return uniqueDates;
   }, [matches]);
 
-  // Daftar lapangan dari backend
   const courtOptions = useMemo(() => {
-    return Array.from(
-      new Set(matches.map((match) => match.court)),
-    );
+    return Array.from(new Set(matches.map((match) => match.court)));
   }, [matches]);
 
-  // Atur tanggal dan lapangan default
   useEffect(() => {
     if (dates.length && !selectedDate) {
       setSelectedDate(dates[0]);
@@ -317,8 +267,7 @@ export function TournamentMatch({
 
     return matches.filter((match) => {
       const matchesDate =
-        selectedDate === "PODIUM" ||
-        match.date === selectedDate;
+        selectedDate === "PODIUM" || match.date === selectedDate;
 
       const matchesSearch =
         match.player1.toLowerCase().includes(keyword) ||
@@ -326,14 +275,9 @@ export function TournamentMatch({
         match.category.toLowerCase().includes(keyword) ||
         match.round.toLowerCase().includes(keyword);
 
-      const matchesCourt =
-        selectedCourts.includes(match.court);
+      const matchesCourt = selectedCourts.includes(match.court);
 
-      return (
-        matchesDate &&
-        matchesSearch &&
-        matchesCourt
-      );
+      return matchesDate && matchesSearch && matchesCourt;
     });
   }, [matches, selectedDate, search, selectedCourts]);
 
@@ -362,13 +306,8 @@ export function TournamentMatch({
         <p className="text-sm font-semibold text-[#394B55]">
           Gagal memuat pertandingan
         </p>
-        <p className="mt-2 text-xs text-[#77838D]">
-          {error}
-        </p>
-        <button
-          onClick={fetchMatches}
-          className="mt-4 rounded-md bg-[#394B55] px-5 py-2 text-xs font-semibold text-white"
-        >
+        <p className="mt-2 text-xs text-[#77838D]">{error}</p>
+        <button onClick={fetchMatches} className="mt-4 rounded-md bg-[#394B55] px-5 py-2 text-xs font-semibold text-white">
           Coba Lagi
         </button>
       </div>
@@ -377,14 +316,10 @@ export function TournamentMatch({
 
   return (
     <section>
-      {/* Tanggal pertandingan */}
       <div className="mt-7 border-b border-[#D9DDE0]">
         <div className="flex gap-8 overflow-x-auto">
           {dates.map((date) => (
-            <button
-              key={date}
-              type="button"
-              onClick={() => setSelectedDate(date)}
+            <button key={date} type="button" onClick={() => setSelectedDate(date)}
               className={`whitespace-nowrap pb-3 text-[10px] font-semibold ${
                 selectedDate === date
                   ? "border-b-2 border-[#526875] text-[#394B55]"
@@ -395,9 +330,7 @@ export function TournamentMatch({
             </button>
           ))}
 
-          <button
-            type="button"
-            onClick={() => setSelectedDate("PODIUM")}
+          <button type="button" onClick={() => setSelectedDate("PODIUM")}
             className={`whitespace-nowrap pb-3 text-[10px] font-semibold ${
               selectedDate === "PODIUM"
                 ? "border-b-2 border-[#526875] text-[#394B55]"
@@ -413,35 +346,21 @@ export function TournamentMatch({
         <TournamentPodium tournamentId={tournamentId} />
       ) : (
         <>
-          {/* Header dan filter */}
           <div className="mt-8 flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
             <div>
-              <h2 className="text-2xl font-bold text-[#394B55]">
-                MATCH SCHEDULE
-              </h2>
-
+              <h2 className="text-2xl font-bold text-[#394B55]">MATCH SCHEDULE</h2>
               <p className="mt-2 flex items-center gap-2 text-xs text-[#77838D]">
                 <CalendarDays size={14} />
-                {selectedDate
-                  ? formatDate(selectedDate)
-                  : "Belum ada jadwal"}
+                {selectedDate ? formatDate(selectedDate) : "Belum ada jadwal"}
               </p>
             </div>
 
             <div className="relative flex items-center gap-3">
               <div className="w-64">
-                <SearchInput
-                  value={search}
-                  onChange={setSearch}
-                  placeholder="Cari pemain..."
-                />
+                <SearchInput value={search} onChange={setSearch} placeholder="Cari pemain..."/>
               </div>
 
-              <button
-                type="button"
-                onClick={() =>
-                  setShowFilter((current) => !current)
-                }
+              <button type="button" onClick={() => setShowFilter((current) => !current)}
                 className="flex h-10 items-center gap-2 rounded-md bg-[#394B55] px-4 text-xs font-semibold text-white transition hover:bg-[#293941]"
               >
                 <SlidersHorizontal size={15} />
@@ -460,37 +379,19 @@ export function TournamentMatch({
 
                   <div className="mt-4 space-y-3">
                     {courtOptions.map((court) => (
-                      <label
-                        key={court}
-                        className="flex cursor-pointer items-center gap-3 text-sm text-[#52616D]"
-                      >
-                        <input
-                          type="checkbox"
-                          checked={selectedCourts.includes(court)}
-                          onChange={() => toggleCourt(court)}
-                          className="h-4 w-4 accent-[#526875]"
-                        />
+                      <label key={court} className="flex cursor-pointer items-center gap-3 text-sm text-[#52616D]">
+                        <input type="checkbox" checked={selectedCourts.includes(court)} onChange={() => toggleCourt(court)} className="h-4 w-4 accent-[#526875]"/>
                         {court}
                       </label>
                     ))}
                   </div>
 
                   <div className="mt-5 flex gap-2">
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setSelectedCourts(courtOptions)
-                      }
-                      className="flex-1 rounded-md border border-[#D9DDE0] py-2 text-xs font-semibold text-[#52616D]"
-                    >
+                    <button type="button" onClick={() => setSelectedCourts(courtOptions)} className="flex-1 rounded-md border border-[#D9DDE0] py-2 text-xs font-semibold text-[#52616D]">
                       Reset
                     </button>
 
-                    <button
-                      type="button"
-                      onClick={() => setShowFilter(false)}
-                      className="flex-1 rounded-md bg-[#394B55] py-2 text-xs font-semibold text-white"
-                    >
+                    <button type="button" onClick={() => setShowFilter(false)} className="flex-1 rounded-md bg-[#394B55] py-2 text-xs font-semibold text-white">
                       Selesai
                     </button>
                   </div>
@@ -499,35 +400,27 @@ export function TournamentMatch({
             </div>
           </div>
 
-          {/* Daftar pertandingan */}
           {filteredMatches.length === 0 ? (
             <div className="mt-8 rounded-xl border border-dashed border-[#C8D0D6] bg-white py-16 text-center">
               <p className="text-sm font-semibold text-[#394B55]">
                 Tidak ada pertandingan.
               </p>
               <p className="mt-2 text-xs text-[#9BA3AA]">
-                Belum ada pertandingan yang dipublikasikan
-                pada tanggal ini.
+                Belum ada pertandingan yang dipublikasikan pada tanggal ini.
               </p>
             </div>
           ) : (
             <div className="mt-8 overflow-x-auto pb-4">
               <div className="flex min-w-max items-start gap-5">
                 {courtOptions
-                  .filter((court) =>
-                    selectedCourts.includes(court),
-                  )
+                  .filter((court) => selectedCourts.includes(court))
                   .map((court) => {
-                    const courtMatches =
-                      filteredMatches.filter(
-                        (match) => match.court === court,
-                      );
+                    const courtMatches = filteredMatches.filter(
+                      (match) => match.court === court,
+                    );
 
                     return (
-                      <div
-                        key={court}
-                        className="w-[320px] shrink-0 md:w-[360px]"
-                      >
+                      <div key={court} className="w-[320px] shrink-0 md:w-[360px]" >
                         <div className="mb-4 rounded-lg border border-[#D9DDE0] bg-[#F1F3F4] px-4 py-3">
                           <h3 className="text-sm font-bold text-[#394B55]">
                             {court}
@@ -547,10 +440,7 @@ export function TournamentMatch({
                             </div>
                           ) : (
                             courtMatches.map((match) => (
-                              <MatchCard
-                                key={match.id}
-                                match={match}
-                              />
+                              <MatchCard key={match.id} match={match} />
                             ))
                           )}
                         </div>
@@ -583,19 +473,13 @@ function MatchCard({ match }: { match: MatchData }) {
         <PlayerMatchRow
           name={match.player1}
           score={match.score1}
-          winner={
-            !!match.winnerId &&
-            match.winnerId === match.player1Id
-          }
+          winner={!!match.winnerId && match.winnerId === match.player1Id}
         />
 
         <PlayerMatchRow
           name={match.player2}
           score={match.score2}
-          winner={
-            !!match.winnerId &&
-            match.winnerId === match.player2Id
-          }
+          winner={!!match.winnerId && match.winnerId === match.player2Id}
         />
       </div>
 
@@ -605,9 +489,7 @@ function MatchCard({ match }: { match: MatchData }) {
         </p>
 
         <div className="mt-2 flex items-center justify-between text-[10px] text-[#AAB5BA]">
-          <span>
-            {match.time || "Waktu belum ditentukan"}
-          </span>
+          <span>{match.time || "Waktu belum ditentukan"}</span>
 
           <span>
             {match.status === "selesai"
@@ -621,10 +503,7 @@ function MatchCard({ match }: { match: MatchData }) {
         {match.games.length > 0 && (
           <div className="mt-3 flex gap-2 border-t border-[#3B4A51] pt-3">
             {match.games.map((game) => (
-              <div
-                key={game.id}
-                className="flex-1 rounded-md bg-[#303F47] px-2 py-2 text-center"
-              >
+              <div key={game.id} className="flex-1 rounded-md bg-[#303F47] px-2 py-2 text-center">
                 <p className="text-[9px] text-[#AAB5BA]">
                   Game {game.nomor_game}
                 </p>
@@ -657,8 +536,7 @@ function PlayerMatchRow({
       </div>
 
       <div className="min-w-0 flex-1">
-        <p
-          className={`truncate text-xs font-semibold ${
+        <p className={`truncate text-xs font-semibold ${
             winner ? "text-white" : "text-[#B6C0C5]"
           }`}
         >
@@ -666,8 +544,7 @@ function PlayerMatchRow({
         </p>
       </div>
 
-      <span
-        className={`w-8 text-center text-sm font-bold ${
+      <span className={`w-8 text-center text-sm font-bold ${
           winner ? "text-[#DCE2E3]" : "text-[#AAB5BA]"
         }`}
       >

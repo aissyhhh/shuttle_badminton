@@ -57,7 +57,6 @@ export async function LatestArticles() {
               key={article.slug}
               className="flex min-h-0 gap-3 rounded-md bg-[#FAFAFA] p-3 shadow-[0_3px_10px_rgba(0,0,0,0.10)] transition-shadow duration-300 hover:shadow-md sm:min-h-[190px] sm:gap-5 sm:p-4"
             >
-              {/* GAMBAR */}
               <div className="relative h-[105px] w-[120px] shrink-0 overflow-hidden rounded-sm bg-[#EDF0F2] sm:h-[158px] sm:w-[200px] md:w-[235px]">
                 <img
                   src={getArticleImage(article.image)}
@@ -67,7 +66,6 @@ export async function LatestArticles() {
                 />
               </div>
 
-              {/* KONTEN */}
               <div className="flex min-w-0 flex-1 flex-col py-0 sm:py-1">
                 <h3 className="line-clamp-3 text-sm font-bold leading-snug text-[#24394B] sm:text-lg">
                   {article.title}

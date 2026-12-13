@@ -1,4 +1,3 @@
-
 "use client";
 
 import Image from "next/image";
@@ -70,36 +69,28 @@ function getImageUrl(image?: string) {
   return image.startsWith("/") ? image : `/${image}`;
 }
 
-function getParticipantName(
-  participants?: BackendParticipant[]
-) {
+function getParticipantName(participants?: BackendParticipant[]) {
   if (!participants?.length) return "Pemain";
 
   return [...participants]
-    .sort(
-      (a, b) =>
-        (a.urutan_pemain ?? 0) - (b.urutan_pemain ?? 0)
-    )
+    .sort((a, b) => (a.urutan_pemain ?? 0) - (b.urutan_pemain ?? 0))
     .map(
       (participant) =>
-        participant.nama_panggilan ||
-        participant.nama_lengkap ||
-        "Pemain"
+        participant.nama_panggilan || participant.nama_lengkap || "Pemain",
     )
     .join(" / ");
 }
 
 function getPodiumPlayer(
   participants: BackendParticipant[] | undefined,
-  registrationId: number | undefined
+  registrationId: number | undefined,
 ): PodiumPlayer | null {
   if (!participants?.length || registrationId == null) {
     return null;
   }
 
   const sorted = [...participants].sort(
-    (a, b) =>
-      (a.urutan_pemain ?? 0) - (b.urutan_pemain ?? 0)
+    (a, b) => (a.urutan_pemain ?? 0) - (b.urutan_pemain ?? 0),
   );
 
   const first = sorted[0];
@@ -111,9 +102,7 @@ function getPodiumPlayer(
   };
 }
 
-export function TournamentPodium({
-  tournamentId,
-}: TournamentPodiumProps) {
+export function TournamentPodium({ tournamentId }: TournamentPodiumProps) {
   const [category, setCategory] = useState("Tunggal Putra");
   const [matches, setMatches] = useState<BackendMatch[]>([]);
   const [loading, setLoading] = useState(true);
@@ -133,9 +122,7 @@ export function TournamentPodium({
 
         if (!active) return;
 
-        setMatches(
-          Array.isArray(response?.data) ? response.data : []
-        );
+        setMatches(Array.isArray(response?.data) ? response.data : []);
       } catch (err) {
         console.error("GAGAL MENGAMBIL PODIUM:", err);
 
@@ -157,8 +144,7 @@ export function TournamentPodium({
   const podiumPlayers = useMemo(() => {
     const filteredMatches = matches.filter((match) => {
       const matchTournamentId =
-        match.turnamen?.id ??
-        match.kelas_turnamen_id?.turnamen_id;
+        match.turnamen?.id ?? match.kelas_turnamen_id?.turnamen_id;
 
       return (
         String(matchTournamentId) === String(tournamentId) &&
@@ -169,11 +155,11 @@ export function TournamentPodium({
     });
 
     const finalMatch = filteredMatches.find(
-      (match) => match.babak?.toLowerCase() === "final"
+      (match) => match.babak?.toLowerCase() === "final",
     );
 
     const semifinalMatches = filteredMatches.filter(
-      (match) => match.babak?.toLowerCase() === "semifinal"
+      (match) => match.babak?.toLowerCase() === "semifinal",
     );
 
     if (!finalMatch) return [];
@@ -191,14 +177,14 @@ export function TournamentPodium({
       winnerId === finalMatch.peserta1_pendaftaran_id
         ? finalMatch.peserta1
         : finalMatch.peserta2,
-      winnerId ?? undefined
+      winnerId ?? undefined,
     );
 
     const runnerUp = getPodiumPlayer(
       runnerUpId === finalMatch.peserta1_pendaftaran_id
         ? finalMatch.peserta1
         : finalMatch.peserta2,
-      runnerUpId
+      runnerUpId,
     );
 
     const semifinalLosers = semifinalMatches
@@ -226,7 +212,7 @@ export function TournamentPodium({
       .filter((player): player is PodiumPlayer => player !== null);
 
     return [winner, runnerUp, ...semifinalLosers].filter(
-      (player): player is PodiumPlayer => player !== null
+      (player): player is PodiumPlayer => player !== null,
     );
   }, [matches, tournamentId, category]);
 
@@ -247,20 +233,14 @@ export function TournamentPodium({
   return (
     <section className="mt-6 w-full min-w-0 sm:mt-8">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <h2 className="text-lg font-bold text-[#873B3B]">
-          PODIUM RESULT
-        </h2>
+        <h2 className="text-lg font-bold text-[#873B3B]">PODIUM RESULT</h2>
 
         <div className="relative w-full sm:w-56">
           <label className="absolute left-3 top-1 text-[7px] text-[#66727C]">
             Age Category
           </label>
 
-          <select
-            value={category}
-            onChange={(e) => setCategory(e.target.value)}
-            className="h-10 w-full appearance-none rounded-md border border-[#C8D0D6] bg-[#F8F8F8] px-3 pt-2 text-[10px] text-[#263D50] outline-none focus:border-[#BD6868]"
-          >
+          <select value={category} onChange={(e) => setCategory(e.target.value)} className="h-10 w-full appearance-none rounded-md border border-[#C8D0D6] bg-[#F8F8F8] px-3 pt-2 text-[10px] text-[#263D50] outline-none focus:border-[#BD6868]">
             {categoryOptions.map((option) => (
               <option key={option.label} value={option.sektor}>
                 {option.label}
@@ -293,35 +273,25 @@ export function TournamentPodium({
               const isWinner = index === 0;
 
               return (
-                <div
-                  key={`${player.id}-${index}`}
-                  className={`relative flex ${cardHeights[index]} w-[155px] shrink-0 flex-col items-center justify-center rounded-md px-3 sm:w-[190px] lg:w-[210px] ${
+                <div key={`${player.id}-${index}`} className={`relative flex ${cardHeights[index]} w-[155px] shrink-0 flex-col items-center justify-center rounded-md px-3 sm:w-[190px] lg:w-[210px] ${
                     isWinner ? "bg-[#C06D6D]" : "bg-[#F7F7F7]"
                   }`}
                 >
-                  <span
-                    className={`absolute left-3 top-3 text-base font-bold sm:left-5 sm:top-4 sm:text-lg ${
+                  <span className={`absolute left-3 top-3 text-base font-bold sm:left-5 sm:top-4 sm:text-lg ${
                       isWinner ? "text-white" : "text-[#873B3B]"
                     }`}
                   >
                     {index + 1}
                   </span>
 
-                  <div
-                    className={`relative shrink-0 overflow-hidden rounded-full border-2 border-white ${imageSizes[index]}`}
-                  >
-                    <Image
-                      src={player.image}
-                      alt={player.name}
-                      fill
-                      unoptimized
+                  <div className={`relative shrink-0 overflow-hidden rounded-full border-2 border-white ${imageSizes[index]}`}>
+                    <Image src={player.image} alt={player.name} fill unoptimized
                       sizes="(max-width: 640px) 96px, 128px"
                       className="object-cover"
                     />
                   </div>
 
-                  <h3
-                    className={`mt-3 max-w-full break-words text-center text-[10px] font-semibold sm:mt-4 sm:text-xs ${
+                  <h3 className={`mt-3 max-w-full break-words text-center text-[10px] font-semibold sm:mt-4 sm:text-xs ${
                       isWinner ? "text-white" : "text-[#263D50]"
                     }`}
                   >
@@ -329,19 +299,14 @@ export function TournamentPodium({
                   </h3>
 
                   <div className="mt-1 flex items-center gap-1">
-                    <Image
-                      src="/indo.png"
-                      alt="Indonesia"
-                      width={14}
-                      height={9}
+                    <Image src="/indo.png" alt="Indonesia" width={14} height={9}
                       className="h-auto w-[14px] object-cover"
                     />
 
                     <span
                       className={`text-[8px] ${
                         isWinner ? "text-white" : "text-[#873B3B]"
-                      }`}
-                    >
+                      }`}>
                       INDONESIA
                     </span>
                   </div>

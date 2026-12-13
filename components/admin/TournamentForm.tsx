@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useState } from "react";
@@ -69,7 +68,6 @@ const labelClass = "block text-sm font-semibold text-[#24394B]";
 
 function formatDateForInput(value?: string | null) {
   if (!value) return "";
-
   if (/^\d{4}-\d{2}-\d{2}$/.test(value)) return value;
 
   const date = new Date(value);
@@ -302,7 +300,10 @@ export function TournamentForm({
       court.nama_lapangan.trim().toLowerCase()
     );
 
-    const allNames = [...existing, ...names.map((name) => name.toLowerCase())];
+    const allNames = [
+      ...existing,
+      ...names.map((name) => name.toLowerCase()),
+    ];
 
     if (new Set(allNames).size !== allNames.length) {
       throw new Error("Nama lapangan tidak boleh sama.");
@@ -439,7 +440,6 @@ export function TournamentForm({
 
   return (
     <form onSubmit={handleSubmit} className="w-full min-w-0 space-y-5">
-      {/* INFORMASI TURNAMEN */}
       <FormSection
         title="Informasi Turnamen"
         description="Masukkan informasi utama kejuaraan."
@@ -524,7 +524,6 @@ export function TournamentForm({
         </div>
       </FormSection>
 
-      {/* PENDAFTARAN */}
       <FormSection
         title="Jadwal Pendaftaran"
         description="Atur periode pendaftaran peserta."
@@ -541,10 +540,7 @@ export function TournamentForm({
           </FormField>
 
           <FormField label="Akhir Pendaftaran *">
-            <input
-              required
-              type="date"
-              value={form.end_regist}
+            <input required type="date" value={form.end_regist}
               onChange={(e) => handleChange("end_regist", e.target.value)}
               className={inputClass}
             />
@@ -552,9 +548,7 @@ export function TournamentForm({
         </div>
       </FormSection>
 
-      {/* LAPANGAN */}
-      <FormSection
-        title="Lapangan Turnamen"
+      <FormSection title="Lapangan Turnamen"
         description="Tambahkan lapangan yang tersedia."
         action={
           <ActionButton onClick={() => setNewCourts((prev) => [...prev, ""])}>
@@ -630,36 +624,25 @@ export function TournamentForm({
         </div>
       </FormSection>
 
-      {/* KELAS PERTANDINGAN */}
-      <FormSection
-        title="Kelas Pertandingan"
-        description="Atur sektor, kategori usia, harga, dan kapasitas."
+      <FormSection title="Kelas Pertandingan" description="Atur sektor, kategori usia, harga, dan kapasitas."
         action={<ActionButton onClick={addClass}>+ Tambah Kelas</ActionButton>}
       >
         <div className="space-y-4">
           {classes.map((item, index) => (
-            <div
-              key={item.id ?? `new-${index}`}
-              className="rounded-xl border border-[#EFE6E4] bg-[#FAFAFA] p-4"
-            >
+            <div key={item.id ?? `new-${index}`} className="rounded-xl border border-[#EFE6E4] bg-[#FAFAFA] p-4">
               <div className="mb-4 flex items-center justify-between gap-3">
                 <h3 className="text-sm font-bold text-[#894949]">
                   Kelas {index + 1}
                 </h3>
 
-                <button
-                  type="button"
-                  onClick={() => removeClass(index)}
-                  className="text-xs font-semibold text-[#BF6666]"
-                >
+                <button type="button" onClick={() => removeClass(index)} className="text-xs font-semibold text-[#BF6666]">
                   Hapus Kelas
                 </button>
               </div>
 
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
                 <FormField label="Sektor *">
-                  <select
-                    value={item.sektor}
+                  <select value={item.sektor}
                     onChange={(e) =>
                       updateClass(index, "sektor", e.target.value)
                     }
@@ -672,8 +655,7 @@ export function TournamentForm({
                 </FormField>
 
                 <FormField label="Kategori Usia *">
-                  <select
-                    value={item.kategori_usia}
+                  <select value={item.kategori_usia}
                     onChange={(e) =>
                       updateClass(index, "kategori_usia", e.target.value)
                     }
@@ -686,10 +668,7 @@ export function TournamentForm({
                 </FormField>
 
                 <FormField label="Harga (Rp) *">
-                  <input
-                    required
-                    type="number"
-                    min="1"
+                  <input required type="number" min="1"
                     value={item.harga}
                     onChange={(e) =>
                       updateClass(index, "harga", e.target.value)
@@ -717,16 +696,13 @@ export function TournamentForm({
         </div>
       </FormSection>
 
-      {/* ERROR */}
       {error && (
         <div className="rounded-xl border border-[#BF6666]/30 bg-[#FCE8E8] px-4 py-3 text-sm text-[#8E0505]">
           {error}
         </div>
       )}
 
-      {/* ACTIONS */}
       <div className="flex flex-col-reverse justify-end gap-3 pb-1 sm:flex-row">
-        
         <button
           type="submit"
           disabled={loading}

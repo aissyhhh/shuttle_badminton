@@ -1,4 +1,3 @@
-
 "use client";
 
 import { FiX } from "react-icons/fi";
@@ -34,10 +33,7 @@ export function UserDetailModal({
       <div className="w-full max-w-[440px] overflow-hidden rounded-2xl bg-white shadow-xl">
         <div className="flex items-center justify-between border-b px-6 py-5">
           <h2 className="font-bold text-[#243B4D]">Detail User</h2>
-          <button
-            onClick={onClose}
-            className="rounded-lg p-2 text-gray-400 hover:bg-gray-100"
-          >
+          <button onClick={onClose} className="rounded-lg p-2 text-gray-400 hover:bg-gray-100">
             <FiX size={20} />
           </button>
         </div>
@@ -75,24 +71,12 @@ export function UserDetailModal({
             <DetailRow label="ID User" value={`USR-${user.id}`} />
             <DetailRow label="Nama Lengkap" value={user.name} />
             <DetailRow label="Email" value={user.email} />
-            <DetailRow
-              label="Role"
-              value={user.role === "admin" ? "Admin" : "Wasit"}
-            />
-            <DetailRow
-              label="Status Akun"
-              value={user.status_akun === "aktif" ? "Aktif" : "Nonaktif"}
-            />
-            <DetailRow
-              label="Tanggal Bergabung"
-              value={formatDate(user.createdAt)}
-            />
+            <DetailRow label="Role" value={user.role === "admin" ? "Admin" : "Wasit"}/>
+            <DetailRow label="Status Akun" value={user.status_akun === "aktif" ? "Aktif" : "Nonaktif"}/>
+            <DetailRow label="Tanggal Bergabung" value={formatDate(user.createdAt)}/>
           </div>
 
-          <button
-            onClick={onClose}
-            className="mt-6 w-full rounded-lg bg-[#243B4D] py-3 text-sm font-semibold text-white hover:bg-[#192D3B]"
-          >
+          <button onClick={onClose} className="mt-6 w-full rounded-lg bg-[#243B4D] py-3 text-sm font-semibold text-white hover:bg-[#192D3B]">
             Tutup
           </button>
         </div>

@@ -1,7 +1,13 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { FiUpload, FiCheckCircle, FiCheck, FiArrowLeft, FiArrowRight } from "react-icons/fi";
+import {
+  FiUpload,
+  FiCheckCircle,
+  FiCheck,
+  FiArrowLeft,
+  FiArrowRight,
+} from "react-icons/fi";
 import { useRouter } from "next/navigation";
 import { type TurnamenApi, type KelasTurnamenApi } from "@/lib/tournamentsApi";
 import {
@@ -73,10 +79,7 @@ const newMember = (): Member => ({
 
 function resizeMembers(members: Member[], target: number): Member[] {
   if (members.length === target) return members;
-
-  if (members.length > target) {
-    return members.slice(0, target);
-  }
+  if (members.length > target) return members.slice(0, target);
 
   return [
     ...members,
@@ -110,9 +113,7 @@ export function RegistrationForm({ tournament }: RegistrationFormProps) {
   const [loading, setLoading] = useState(false);
 
   const slug = tournament.slug;
-
   const classes = tournament.kelas_turnamen ?? [];
-
   const lastStep = members.length - 1;
   const isLast = step === lastStep;
 
@@ -242,6 +243,7 @@ export function RegistrationForm({ tournament }: RegistrationFormProps) {
     );
 
     if (!container) return null;
+
     const education = getInputValue(container, "education");
     const gender = members[index].gender;
 
@@ -255,32 +257,25 @@ export function RegistrationForm({ tournament }: RegistrationFormProps) {
 
     return {
       urutan_pemain: index + 1,
-
       nama_lengkap: getInputValue(container, "fullName"),
       nama_panggilan: getInputValue(container, "nickname"),
       jenis_kelamin: gender,
-
       tempat_lahir: getInputValue(container, "birthPlace"),
       tanggal_lahir: getInputValue(container, "birthDate"),
       nik: getInputValue(container, "nik"),
-
       alamat: getInputValue(contactContainer, "alamat"),
       nomor_tlp: getInputValue(contactContainer, "nomor_tlp"),
       email: getInputValue(contactContainer, "email"),
       pendidikan_terakhir: education,
       nama_klub: getInputValue(container, "club"),
       nama_pelatih: getInputValue(container, "coach"),
-
       nama_ayah: getInputValue(container, "fatherName"),
       pekerjaan_ayah: getInputValue(container, "fatherJob"),
       nomor_tlp_ayah: getInputValue(container, "fatherPhone"),
-
       nama_ibu: getInputValue(container, "motherName"),
       pekerjaan_ibu: getInputValue(container, "motherJob"),
       nomor_tlp_ibu: getInputValue(container, "motherPhone"),
-
       riwayat_pertandingan: getInputValue(container, "history"),
-
       pencapaian_tertinggi: getInputValue(container, "achievement"),
       foto_akte: "pending",
       foto_kk: "pending",
@@ -398,7 +393,6 @@ export function RegistrationForm({ tournament }: RegistrationFormProps) {
           <h1 className="text-[18px] font-bold text-[#263D50]">
             Formulir Pendaftaran Peserta
           </h1>
-
           <p className="mt-1 text-[10px] text-[#81909D]">
             Lengkapi data di bawah ini dengan benar sesuai dokumen resmi.
           </p>
@@ -453,12 +447,7 @@ export function RegistrationForm({ tournament }: RegistrationFormProps) {
 
         <div className="mt-5 flex items-center justify-between gap-3">
           {step > 0 ? (
-            <button
-              type="button"
-              onClick={handleBack}
-              disabled={loading}
-              className="inline-flex h-10 items-center gap-2 rounded-md border border-[#D7DFE5] bg-white px-5 text-[12px] font-semibold text-[#53697D] transition hover:border-[#E50909] hover:text-[#E50909] disabled:opacity-50"
-            >
+            <button type="button" onClick={handleBack} disabled={loading} className="inline-flex h-10 items-center gap-2 rounded-md border border-[#D7DFE5] bg-white px-5 text-[12px] font-semibold text-[#53697D] transition hover:border-[#E50909] hover:text-[#E50909] disabled:opacity-50">
               <FiArrowLeft size={15} />
               Kembali
             </button>
@@ -467,20 +456,12 @@ export function RegistrationForm({ tournament }: RegistrationFormProps) {
           )}
 
           {isLast ? (
-            <button
-              type="submit"
-              disabled={loading}
-              className="inline-flex h-10 items-center gap-2 rounded-md bg-[#E50909] px-7 text-[12px] font-semibold text-white transition hover:bg-[#C90000] disabled:cursor-not-allowed disabled:opacity-60"
-            >
+            <button type="submit" disabled={loading} className="inline-flex h-10 items-center gap-2 rounded-md bg-[#E50909] px-7 text-[12px] font-semibold text-white transition hover:bg-[#C90000] disabled:cursor-not-allowed disabled:opacity-60">
               <FiCheckCircle size={15} />
               {loading ? "Mengirim Pendaftaran..." : "Kirim Pendaftaran"}
             </button>
           ) : (
-            <button
-              type="button"
-              onClick={handleNext}
-              className="inline-flex h-10 items-center gap-2 rounded-md bg-[#E50909] px-7 text-[12px] font-semibold text-white transition hover:bg-[#C90000]"
-            >
+            <button type="button" onClick={handleNext} className="inline-flex h-10 items-center gap-2 rounded-md bg-[#E50909] px-7 text-[12px] font-semibold text-white transition hover:bg-[#C90000]">
               Lanjut ke Pemain {step + 2}
               <FiArrowRight size={15} />
             </button>
@@ -490,8 +471,6 @@ export function RegistrationForm({ tournament }: RegistrationFormProps) {
     </form>
   );
 }
-
-/* ========================= STEPPER ========================= */
 
 function Stepper({ labels, current }: { labels: string[]; current: number }) {
   return (
@@ -564,14 +543,7 @@ function JenisSection({
                   : "border-[#D7DFE5] bg-white hover:border-[#E50909]"
               }`}
             >
-              <input
-                type="radio"
-                name="registration-type"
-                value={option.value}
-                checked={active}
-                onChange={() => onTypeChange(option.value)}
-                className="radio-input"
-              />
+              <input type="radio" name="registration-type" value={option.value} checked={active} onChange={() => onTypeChange(option.value)} className="radio-input"/>
 
               <span>
                 <span className="block text-[12px] font-semibold text-[#263D50]">
@@ -592,13 +564,7 @@ function JenisSection({
             Sektor yang didaftarkan <Required />
           </label>
 
-          <select
-            key={type}
-            name="sector"
-            required
-            defaultValue=""
-            className="field-input cursor-pointer"
-          >
+          <select key={type} name="sector" required defaultValue="" className="field-input cursor-pointer">
             <option value="" disabled>
               Pilih sektor
             </option>
@@ -616,11 +582,7 @@ function JenisSection({
             Kategori kelompok umur <Required />
           </label>
 
-          <select
-            name="umur"
-            required
-            defaultValue=""
-            className="field-input cursor-pointer"
+          <select name="umur" required defaultValue="" className="field-input cursor-pointer"
             disabled={ageCategories.length === 0}
           >
             <option value="" disabled>
@@ -657,37 +619,19 @@ function ContactSection() {
           Alamat lengkap tempat tinggal <Required />
         </label>
 
-        <textarea
-          name="alamat"
-          rows={3}
-          required
+        <textarea name="alamat" rows={3} required
           placeholder="Jalan, RT/RW, Kelurahan, Kecamatan, Kota/Kabupaten, Provinsi, Kode Pos"
           className="mt-1.5 min-h-18.75 w-full resize-none rounded-md border border-[#D7DFE5] px-3 py-2.5 text-[13px] text-[#263D50] outline-none transition focus:border-[#E50909]"
         />
       </div>
 
       <div className="mt-4 grid gap-4 md:grid-cols-2">
-        <Field
-          name="nomor_tlp"
-          label="Nomor telepon / WhatsApp aktif"
-          required
-          placeholder="08XXXXXXXXXX"
-          type="tel"
-        />
-
-        <Field
-          name="email"
-          label="Alamat email aktif"
-          required
-          placeholder="nama@gmail.com"
-          type="email"
-        />
+        <Field name="nomor_tlp" label="Nomor telepon / WhatsApp aktif" required placeholder="08XXXXXXXXXX" type="tel"/>
+        <Field name="email" label="Alamat email aktif" required placeholder="nama@gmail.com" type="email"/>
       </div>
     </section>
   );
 }
-
-/* ========================= PERSETUJUAN ========================= */
 
 function ConsentSection() {
   return (
@@ -698,8 +642,7 @@ function ConsentSection() {
         <label className="flex cursor-pointer items-start gap-2.5 text-[11px] leading-5 text-[#687B8A]">
           <input type="checkbox" required className="checkbox-input" />
           <span>
-            Saya menyatakan bahwa semua data yang saya isi adalah benar dan
-            dapat dipertanggungjawabkan.
+            Saya menyatakan bahwa semua data yang saya isi adalah benar dan dapat dipertanggungjawabkan.
           </span>
         </label>
 
@@ -717,8 +660,6 @@ function ConsentSection() {
     </section>
   );
 }
-
-/* ========================= DATA PESERTA ========================= */
 
 function MemberCard({
   index,
@@ -769,21 +710,8 @@ function MemberCard({
       <SubTitle title="Data diri" first />
 
       <div className="mt-3 grid gap-x-4 gap-y-4 md:grid-cols-6">
-        <Field
-          name="fullName"
-          label="Nama lengkap"
-          required
-          placeholder="Masukkan nama lengkap"
-          className="md:col-span-2"
-        />
-
-        <Field
-          name="nickname"
-          label="Nama panggilan"
-          required
-          placeholder="Masukkan nama panggilan"
-          className="md:col-span-2"
-        />
+        <Field name="fullName" label="Nama lengkap" required placeholder="Masukkan nama lengkap" className="md:col-span-2"/>
+        <Field name="nickname" label="Nama panggilan" required placeholder="Masukkan nama panggilan" className="md:col-span-2"/>
 
         <div className="md:col-span-2">
           <label className="field-label">
@@ -792,143 +720,54 @@ function MemberCard({
 
           <div className="mt-2 flex h-9.5 items-center gap-5">
             <label className="flex cursor-pointer items-center gap-2 text-[12px] text-[#6C7D8B]">
-              <input
-                type="radio"
-                name={genderName}
-                value="L"
-                checked={member.gender === "L"}
-                onChange={() => onGenderChange("L")}
-                className="radio-input"
-              />
+              <input type="radio" name={genderName} value="L" checked={member.gender === "L"} onChange={() => onGenderChange("L")} className="radio-input"/>
               Laki-laki
             </label>
 
             <label className="flex cursor-pointer items-center gap-2 text-[12px] text-[#6C7D8B]">
-              <input
-                type="radio"
-                name={genderName}
-                value="P"
-                checked={member.gender === "P"}
-                onChange={() => onGenderChange("P")}
-                className="radio-input"
-              />
+              <input type="radio" name={genderName} value="P" checked={member.gender === "P"} onChange={() => onGenderChange("P")} className="radio-input"/>
               Perempuan
             </label>
           </div>
         </div>
 
-        <Field
-          name="birthPlace"
-          label="Tempat lahir"
-          required
-          placeholder="Masukkan tempat lahir"
-          className="md:col-span-3"
-        />
-
-        <Field
-          name="birthDate"
-          label="Tanggal lahir"
-          required
-          type="date"
-          className="md:col-span-3"
-        />
-
-        <Field
-          name="nik"
-          label="Nomor Induk Kependudukan (NIK)"
-          required
-          placeholder="Masukkan NIK (16 Digit)"
-          className="md:col-span-3"
-        />
+        <Field name="birthPlace" label="Tempat lahir" required placeholder="Masukkan tempat lahir" className="md:col-span-3"/>
+        <Field name="birthDate" label="Tanggal lahir" required type="date" className="md:col-span-3"/>
+        <Field name="nik" label="Nomor Induk Kependudukan (NIK)" required placeholder="Masukkan NIK (16 Digit)" className="md:col-span-3"/>
       </div>
 
       <SubTitle title="Pendidikan & klub" />
 
       <div className="mt-3 grid gap-4 md:grid-cols-2">
-        <Field
-          name="education"
-          label="Pendidikan terakhir"
-          required
-          placeholder="Contoh: SMA / SMK"
-        />
-
-        <Field
-          name="club"
-          label="Nama Klub / PB"
-          placeholder="Masukkan nama klub (opsional)"
-        />
-
-        <Field
-          name="coach"
-          label="Nama pelatih / penanggung jawab"
-          placeholder="Masukkan nama pelatih (opsional)"
-        />
+        <Field name="education" label="Pendidikan terakhir" required placeholder="Contoh: SMA / SMK"/>
+        <Field name="club" label="Nama Klub / PB" placeholder="Masukkan nama klub (opsional)"/>
+        <Field name="coach" label="Nama pelatih / penanggung jawab" placeholder="Masukkan nama pelatih (opsional)"/>
       </div>
 
       <SubTitle title="Orang tua / wali" />
 
       <div className="mt-3 space-y-4">
         <div className="grid gap-4 md:grid-cols-3">
-          <Field
-            name="fatherName"
-            label="Nama lengkap ayah"
-            required
-            placeholder="Masukkan nama ayah"
-          />
-
-          <Field
-            name="fatherJob"
-            label="Pekerjaan ayah"
-            required
-            placeholder="Masukkan pekerjaan ayah"
-          />
-
-          <Field
-            name="fatherPhone"
-            label="Nomor telepon ayah"
-            required
-            placeholder="08XXXXXXXXXX"
-            type="tel"
-          />
+          <Field name="fatherName" label="Nama lengkap ayah" required placeholder="Masukkan nama ayah"/>
+          <Field name="fatherJob" label="Pekerjaan ayah" required placeholder="Masukkan pekerjaan ayah"/>
+          <Field name="fatherPhone" label="Nomor telepon ayah" required placeholder="08XXXXXXXXXX" type="tel"/>
         </div>
 
         <div className="grid gap-4 md:grid-cols-3">
-          <Field
-            name="motherName"
-            label="Nama lengkap ibu / wali"
-            required
-            placeholder="Masukkan nama ibu / wali"
-          />
-
-          <Field
-            name="motherJob"
-            label="Pekerjaan ibu / wali"
-            required
-            placeholder="Masukkan pekerjaan ibu / wali"
-          />
-
-          <Field
-            name="motherPhone"
-            label="Nomor telepon ibu / wali"
-            required
-            placeholder="08XXXXXXXXXX"
-            type="tel"
-          />
+          <Field name="motherName" label="Nama lengkap ibu / wali" required placeholder="Masukkan nama ibu / wali"/>
+          <Field name="motherJob" label="Pekerjaan ibu / wali" required placeholder="Masukkan pekerjaan ibu / wali"/>
+          <Field name="motherPhone" label="Nomor telepon ibu / wali" required placeholder="08XXXXXXXXXX" type="tel"/>
         </div>
       </div>
 
       <SubTitle title="Prestasi bulutangkis (jika ada)" />
 
       <div className="mt-3 grid gap-4 md:grid-cols-2">
-        <TextareaField
-          name="history"
-          label="Riwayat kejuaraan yang telah diikuti"
+        <TextareaField name="history" label="Riwayat kejuaraan yang telah diikuti"
           placeholder="Tuliskan riwayat kejuaraan (jika ada)"
         />
 
-        <TextareaField
-          name="achievement"
-          label="Peringkat atau pencapaian tertinggi"
+        <TextareaField name="achievement" label="Peringkat atau pencapaian tertinggi"
           placeholder="Contoh: Juara 1 Kejuaraan, Semifinal, dll."
         />
       </div>
@@ -936,8 +775,7 @@ function MemberCard({
       <SubTitle title="Dokumen pendukung" />
 
       <p className="mt-2 text-[11px] text-[#6C7D8B]">
-        Unggah dokumen dalam format JPG/PNG/PDF dengan ukuran maksimal 2MB per
-        file.
+        Unggah dokumen dalam format JPG/PNG/PDF dengan ukuran maksimal 2MB per file.
       </p>
 
       <div className="mt-3 grid gap-4 md:grid-cols-3">
@@ -971,8 +809,6 @@ function MemberCard({
   );
 }
 
-/* ========================= KOMPONEN KECIL ========================= */
-
 function SectionTitle({ title }: { title: string }) {
   return (
     <h2 className="border-l-4 border-[#E50909] pl-3 text-[17px] font-bold text-[#263D50]">
@@ -989,11 +825,7 @@ function SubTitle({
   first?: boolean;
 }) {
   return (
-    <h3
-      className={`text-[13px] font-semibold text-[#263D50] ${
-        first ? "mt-5" : "mt-6 border-t border-[#E6EBEF] pt-4"
-      }`}
-    >
+    <h3 className={`text-[13px] font-semibold text-[#263D50] ${first ? "mt-5" : "mt-6 border-t border-[#E6EBEF] pt-4"}`}>
       {title}
     </h3>
   );
@@ -1047,11 +879,7 @@ function TextareaField({
   return (
     <div>
       <label className="field-label">{label}</label>
-
-      <textarea
-        name={name}
-        rows={3}
-        placeholder={placeholder}
+      <textarea name={name} rows={3} placeholder={placeholder}
         className="mt-1.5 min-h-22.5 w-full resize-none rounded-md border border-[#D7DFE5] px-3 py-2.5 text-[13px] text-[#263D50] outline-none transition focus:border-[#E50909]"
       />
     </div>
@@ -1104,27 +932,19 @@ function FileDrop({
         <div className="min-w-0">
           {selected ? (
             <>
-              <p className="truncate text-[11px] font-semibold text-[#20A653]">
-                {fileName}
-              </p>
-              <p className="mt-0.5 text-[9px] text-[#8A98A4]">
-                File berhasil dipilih
-              </p>
+              <p className="truncate text-[11px] font-semibold text-[#20A653]">{fileName}</p>
+              <p className="mt-0.5 text-[9px] text-[#8A98A4]">File berhasil dipilih</p>
             </>
           ) : (
             <>
-              <p className="text-[11px] font-semibold text-[#53697D]">
-                Pilih file
-              </p>
+              <p className="text-[11px] font-semibold text-[#53697D]">Pilih file</p>
               <p className="mt-0.5 text-[9px] text-[#9AA7B2]">{hint}</p>
             </>
           )}
         </div>
       </label>
 
-      <input
-        id={id}
-        type="file"
+      <input id={id} type="file"
         accept={accept}
         required={required}
         onChange={onChange}

@@ -1,14 +1,6 @@
-
 "use client";
 
-import {
-  FiCalendar,
-  FiClock,
-  FiMapPin,
-  FiUser,
-  FiX,
-} from "react-icons/fi";
-
+import { FiCalendar, FiClock, FiMapPin, FiUser, FiX } from "react-icons/fi";
 import type { Match } from "@/app/admin/pertandingan/page";
 
 type Props = {
@@ -47,13 +39,13 @@ function formatDate(date?: string) {
 
   const parsed = new Date(`${date.slice(0, 10)}T00:00:00`);
 
-  if (Number.isNaN(parsed.getTime())) return date;
-
-  return parsed.toLocaleDateString("id-ID", {
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-  });
+  return Number.isNaN(parsed.getTime())
+    ? date
+    : parsed.toLocaleDateString("id-ID", {
+        day: "numeric",
+        month: "long",
+        year: "numeric",
+      });
 }
 
 function InfoBox({
@@ -69,45 +61,38 @@ function InfoBox({
     <div className="rounded-xl bg-[#F7F8FA] p-3">
       <div className="flex items-center gap-2 text-[#914747]">
         {icon}
-        <p className="text-[11px] font-medium text-[#8A98A6]">
-          {label}
-        </p>
+        <p className="text-[11px] font-medium text-[#8A98A6]">{label}</p>
       </div>
-
-      <p className="mt-2 text-sm font-semibold text-[#354B5A]">
-        {value}
-      </p>
+      <p className="mt-2 text-sm font-semibold text-[#354B5A]">{value}</p>
     </div>
   );
 }
 
 export function MatchDetailModal({ match, onClose }: Props) {
-  const config = statusConfig[match.status];
+  const config = statusConfig[match.status] ?? statusConfig.terjadwal;
+
+  const players = [match.peserta1, match.peserta2];
+  const schedule = [
+    { label: "Tanggal", value: formatDate(match.tanggal), icon: <FiCalendar size={14} /> },
+    { label: "Waktu", value: match.waktu || "-", icon: <FiClock size={14} /> },
+    { label: "Lapangan", value: match.court || "-", icon: <FiMapPin size={14} /> },
+  ];
 
   return (
-    <div
-      className="fixed inset-0 z-[100] flex items-center justify-center bg-black/50 p-4 md:pl-[316px]"
-      onClick={onClose}
-    >
-      <div
-        className="max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-2xl bg-white shadow-xl"
-        onClick={(e) => e.stopPropagation()}
-      >
-        {/* HEADER */}
+    <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/50 p-4 md:pl-[316px]" onClick={onClose}>
+      <div className="max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-2xl bg-white shadow-xl"
+        onClick={(e) => e.stopPropagation()}>
         <div className="flex items-center justify-between border-b border-[#EDF0F2] p-5">
           <div>
             <p className="text-xs text-[#8A98A6]">
               Match #{String(match.no_pertandingan).padStart(2, "0")}
             </p>
-
             <h2 className="mt-1 text-lg font-bold text-[#243B4D]">
               Detail Pertandingan
             </h2>
           </div>
 
-          <button
-            type="button"
-            onClick={onClose}
+          <button type="button" onClick={onClose}
             className="flex h-9 w-9 items-center justify-center rounded-lg text-[#718092] transition hover:bg-[#F2F4F6]"
           >
             <FiX size={18} />
@@ -115,10 +100,8 @@ export function MatchDetailModal({ match, onClose }: Props) {
         </div>
 
         <div className="space-y-5 p-5">
-          {/* TURNAMEN */}
           <div>
             <p className="text-xs text-[#8A98A6]">Turnamen</p>
-
             <p className="mt-1 text-base font-bold text-[#243B4D]">
               {match.turnamen}
             </p>
@@ -127,96 +110,66 @@ export function MatchDetailModal({ match, onClose }: Props) {
               <span className="rounded-md bg-[#F3E9E9] px-2.5 py-1 text-[10px] font-semibold text-[#914747]">
                 {sektorLabel[match.sektor] || match.sektor}
               </span>
-
               <span className="rounded-md bg-[#EDF2F6] px-2.5 py-1 text-[10px] font-semibold text-[#536A7E]">
                 {match.kategori_usia}
               </span>
             </div>
           </div>
 
-          {/* STATUS DAN BABAK */}
           <div className="flex flex-wrap items-center justify-between gap-3">
             <span className="text-sm font-semibold text-[#536A7E]">
               {match.babak}
             </span>
-
-            <span
-              className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold ${config.style}`}
-            >
+            <span className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold ${config.style}`}>
               <span className={`h-1.5 w-1.5 rounded-full ${config.dot}`} />
               {config.label}
             </span>
           </div>
 
-          {/* PEMAIN */}
           <div className="rounded-xl border border-[#E8EBEF] p-4">
             <p className="mb-4 text-xs font-semibold uppercase tracking-wide text-[#8A98A6]">
               Pemain Bertanding
             </p>
 
             <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-3">
-              <div className="min-w-0 text-center">
-                <div className="mx-auto mb-2 flex h-10 w-10 items-center justify-center rounded-full bg-[#EAF0F4] text-[#536A7E]">
-                  <FiUser size={18} />
+              {players.map((player, index) => (
+                <div key={index} className="min-w-0 text-center">
+                  <div className={`mx-auto mb-2 flex h-10 w-10 items-center justify-center rounded-full ${
+                    index === 0
+                      ? "bg-[#EAF0F4] text-[#536A7E]"
+                      : "bg-[#F3E9E9] text-[#914747]"
+                  }`}>
+                    <FiUser size={18} />
+                  </div>
+                  <p className="break-words text-sm font-semibold text-[#243B4D]">
+                    {player}
+                  </p>
                 </div>
+              ))}
 
-                <p className="break-words text-sm font-semibold text-[#243B4D]">
-                  {match.peserta1}
-                </p>
-              </div>
-
-              <span className="text-xs font-bold text-[#A0ACB7]">
-                VS
-              </span>
-
-              <div className="min-w-0 text-center">
-                <div className="mx-auto mb-2 flex h-10 w-10 items-center justify-center rounded-full bg-[#F3E9E9] text-[#914747]">
-                  <FiUser size={18} />
-                </div>
-
-                <p className="break-words text-sm font-semibold text-[#243B4D]">
-                  {match.peserta2}
-                </p>
-              </div>
+              <span className="text-xs font-bold text-[#A0ACB7]">VS</span>
             </div>
           </div>
 
-          {/* JADWAL */}
           <div>
             <h3 className="mb-3 text-sm font-bold text-[#243B4D]">
               Jadwal Pertandingan
             </h3>
-
             <div className="grid grid-cols-2 gap-3">
-              <InfoBox
-                label="Tanggal"
-                value={formatDate(match.tanggal)}
-                icon={<FiCalendar size={14} />}
-              />
-
-              <InfoBox
-                label="Waktu"
-                value={match.waktu || "-"}
-                icon={<FiClock size={14} />}
-              />
-
-              <div className="col-span-2">
-                <InfoBox
-                  label="Lapangan"
-                  value={match.court || "-"}
-                  icon={<FiMapPin size={14} />}
-                />
-              </div>
+              {schedule.map((item, index) => (
+                <div key={item.label} className={index === 2 ? "col-span-2" : ""}>
+                  <InfoBox {...item} />
+                </div>
+              ))}
             </div>
           </div>
 
-          {/* WASIT */}
           <div>
             <h3 className="mb-3 text-sm font-bold text-[#243B4D]">
               Penugasan Wasit
             </h3>
 
-            {match.wasit.length > 0 ? (
+            {match.wasit.length ? (
               <div className="space-y-2">
                 {match.wasit.map((nama, index) => (
                   <div
@@ -226,11 +179,8 @@ export function MatchDetailModal({ match, onClose }: Props) {
                     <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[#E8EEF3] text-[#536A7E]">
                       <FiUser size={16} />
                     </div>
-
                     <div>
-                      <p className="text-sm font-semibold text-[#354B5A]">
-                        {nama}
-                      </p>
+                      <p className="text-sm font-semibold text-[#354B5A]">{nama}</p>
                       <p className="text-[11px] text-[#8A98A6]">
                         Wasit pertandingan
                       </p>
@@ -249,7 +199,6 @@ export function MatchDetailModal({ match, onClose }: Props) {
           </div>
         </div>
 
-        {/* FOOTER */}
         <div className="flex justify-end border-t border-[#EDF0F2] p-4">
           <button
             type="button"

@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useState } from "react";
@@ -59,9 +58,7 @@ export function TournamentCard({ tournament }: Props) {
     <div className="flex min-h-32 w-full gap-5 bg-white p-3 shadow-[0_2px_8px_rgba(0,0,0,0.16)]">
       <div className="relative h-20 w-20 shrink-0 overflow-hidden bg-gray-100 sm:h-24 sm:w-24 md:h-26 md:w-28">
         {imageSrc && !imageError ? (
-          <img
-            src={imageSrc}
-            alt={tournament.nama}
+          <img src={imageSrc} alt={tournament.nama}
             onError={() => {
               console.error(
                 "Gagal memuat gambar turnamen:",
@@ -95,16 +92,11 @@ export function TournamentCard({ tournament }: Props) {
       </div>
 
       <div className="flex w-25 shrink-0 flex-col items-end justify-between py-1">
-        <span
-          className={`rounded-lg border px-3 py-1 text-center text-[9px] font-semibold ${statusStyle}`}
-        >
+        <span className={`rounded-lg border px-3 py-1 text-center text-[9px] font-semibold ${statusStyle}`}>
           {statusLabel}
         </span>
 
-        <Link
-          href={`/turnamen/${tournament.slug}`}
-          className="text-[9px] text-[#BD6868] underline underline-offset-2"
-        >
+        <Link href={`/turnamen/${tournament.slug}`} className="text-[9px] text-[#BD6868] underline underline-offset-2">
           Selengkapnya →
         </Link>
       </div>

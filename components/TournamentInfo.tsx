@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useState } from "react";
@@ -194,10 +193,6 @@ export function TournamentInfo({
     };
   }, [tournament.id]);
 
-  // ==================================
-  // FILTER KATEGORI USIA
-  // ==================================
-
   const kategoriUsia = Array.from(
     new Set(
       kelasTurnamen
@@ -219,10 +214,6 @@ export function TournamentInfo({
     (item) => item.kategori_usia === activeAge
   );
 
-  // ==================================
-  // STATUS PENDAFTARAN
-  // ==================================
-
   const registrationStatus = getRegistrationStatus(
     tournament.start_regist,
     tournament.end_regist
@@ -237,10 +228,6 @@ export function TournamentInfo({
       "bg-red-50 text-red-700 border-red-200",
   };
 
-  // ==================================
-  // RENDER
-  // ==================================
-
   return (
     <section className="mx-auto w-full max-w-7xl rounded-xl bg-white p-4 shadow-[0_2px_10px_rgba(0,0,0,0.10)] sm:p-6 md:p-8 lg:p-9">
 
@@ -249,110 +236,43 @@ export function TournamentInfo({
       </h2>
 
       <div className="grid grid-cols-1 gap-10 py-6 sm:py-8 lg:grid-cols-2 lg:gap-14">
-
-        {/* DETAIL KEJUARAAN */}
         <div>
-          <h3 className="text-base font-bold text-[#263D50]">
-            DETAIL KEJUARAAN
-          </h3>
-
+          <h3 className="text-base font-bold text-[#263D50]">DETAIL KEJUARAAN</h3>
           <div className="mt-5 space-y-3 text-xs text-[#52616D]">
-
-            <InfoRow
-              label="Nama Kejuaraan"
-              value={tournament.nama}
-            />
-
-            <InfoRow
-              label="Kode"
-              value={String(tournament.id)}
-            />
-
-            <InfoRow
-              label="Tanggal Kejuaraan"
-              value={`${formatDate(
-                tournament.tanggal_mulai
-              )} - ${formatDate(
-                tournament.tanggal_berakhir
-              )}`}
-            />
-
-            <InfoRow
-              label="Alamat"
-              value={
-                tournament.alamat ||
-                tournament.venue ||
-                "-"
-              }
-            />
-
-            <InfoRow
-              label="Negara"
-              value="Indonesia"
-            />
-
-            <InfoRow
-              label="Telp"
-              value={tournament.tlp || "-"}
-            />
-
-            <InfoRow
-              label="Email"
-              value={tournament.email || "-"}
-            />
-
+            <InfoRow label="Nama Kejuaraan" value={tournament.nama}/>
+            <InfoRow label="Kode" value={String(tournament.id)}/>
+            <InfoRow label="Tanggal Kejuaraan" value={`${formatDate(tournament.tanggal_mulai )} - ${formatDate(tournament.tanggal_berakhir )}`}/>
+            <InfoRow label="Alamat" value={tournament.alamat || tournament.venue || "-" }/>
+            <InfoRow label="Negara" value="Indonesia"/>
+            <InfoRow label="Telp" value={tournament.tlp || "-"}/>
+            <InfoRow label="Email" value={tournament.email || "-"}/>
           </div>
         </div>
 
-        {/* ATURAN PENDAFTARAN */}
         <div>
-          <h3 className="text-base font-bold text-[#263D50]">
-            ATURAN PENDAFTARAN
-          </h3>
-
+          <h3 className="text-base font-bold text-[#263D50]">ATURAN PENDAFTARAN</h3>
           <div className="mt-5 space-y-3 text-xs text-[#52616D]">
-
-            <InfoRow
-              label="Mulai Pendaftaran"
-              value={formatDate(
-                tournament.start_regist
-              )}
-            />
-
-            <InfoRow
-              label="Akhir Pendaftaran"
-              value={formatDate(
-                tournament.end_regist
-              )}
-            />
+            <InfoRow label="Mulai Pendaftaran" value={formatDate(tournament.start_regist )}/>
+            <InfoRow label="Akhir Pendaftaran" value={formatDate(tournament.end_regist)}/>
 
             <div className="grid grid-cols-[160px_20px_1fr] items-center">
               <span>Status Pendaftaran</span>
               <span>:</span>
-
-              <span
-                className={`w-fit rounded-md border px-3 py-1.5 text-[10px] font-bold ${registrationStyle[registrationStatus]}`}
-              >
+              <span className={`w-fit rounded-md border px-3 py-1.5 text-[10px] font-bold ${registrationStyle[registrationStatus]}`}>
                 {registrationStatus.toUpperCase()}
               </span>
             </div>
-
           </div>
         </div>
       </div>
 
-      {/* GOLONGAN PERTANDINGAN */}
       <div className="mt-5">
-
         <div className="flex items-center justify-between gap-3">
-
           <h3 className="text-base font-bold text-[#263D50]">
             Golongan Pertandingan
           </h3>
 
-          <select
-            id="kategori-usia"
-            value={activeAge}
+          <select id="kategori-usia" value={activeAge}
             onChange={(e) =>
               setSelectedAge(e.target.value)
             }
@@ -371,70 +291,38 @@ export function TournamentInfo({
               ))
             )}
           </select>
-
         </div>
 
-        {/* TABLE */}
         <div className="mt-4 overflow-hidden rounded-lg bg-white shadow-[0_2px_8px_rgba(0,0,0,0.14)]">
-
           <div className="overflow-x-auto">
-
             <table className="w-full border-collapse text-xs text-[#52616D]">
 
               <thead>
                 <tr className="border-b border-[#A5A5A5]">
-
-                  <th className="px-5 py-4 text-left font-bold text-[#263D50]">
-                    KODE
-                  </th>
-
-                  <th className="px-5 py-4 text-left font-bold text-[#263D50]">
-                    SEKTOR
-                  </th>
-
-                  <th className="px-5 py-4 text-left font-bold text-[#263D50]">
-                    BIAYA PENDAFTARAN
-                  </th>
-
-                  <th className="px-5 py-4 text-center font-bold text-[#263D50]">
-                    ATLET MENDAFTAR
-                  </th>
-
+                  <th className="px-5 py-4 text-left font-bold text-[#263D50]">KODE</th>
+                  <th className="px-5 py-4 text-left font-bold text-[#263D50]">SEKTOR</th>
+                  <th className="px-5 py-4 text-left font-bold text-[#263D50]">BIAYA PENDAFTARAN</th>
+                  <th className="px-5 py-4 text-center font-bold text-[#263D50]">ATLET MENDAFTAR</th>
                 </tr>
               </thead>
-
               <tbody>
 
                 {filteredClasses.map((item) => {
-
-                  // JUMLAH ATLET BERDASARKAN ID KELAS
                   const jumlahAtlet =
                     jumlahAtletPerKelas[item.id] ??
                     item.jumlah_atlet ??
                     0;
 
-                  // KUOTA DEFAULT 32
                   const kuota =
                     item.kuota_atlet ?? 32;
 
-                  // PERSENTASE PROGRESS BAR
                   const persentase =
                     kuota > 0
-                      ? Math.min(
-                          (jumlahAtlet / kuota) * 100,
-                          100
-                        )
-                      : 0;
+                      ? Math.min((jumlahAtlet / kuota) * 100, 100 ): 0;
 
                   return (
-                    <tr
-                      key={item.id}
-                      className="border-b border-[#D9DDE0] last:border-b-0 transition-colors hover:bg-[#FAF7F7]"
-                    >
-
-                      <td className="px-5 py-4 font-semibold text-[#914747]">
-                        {item.sektor}
-                      </td>
+                    <tr key={item.id} className="border-b border-[#D9DDE0] last:border-b-0 transition-colors hover:bg-[#FAF7F7]">
+                      <td className="px-5 py-4 font-semibold text-[#914747]">{item.sektor}</td>
 
                       <td className="px-5 py-4">
                         {sektorMap[item.sektor] ||
@@ -446,9 +334,7 @@ export function TournamentInfo({
                       </td>
 
                       <td className="min-w-[150px] px-5 py-4">
-
                         <div className="flex flex-col items-center gap-2">
-
                           <span className="font-semibold text-[#263D50]">
                             {loadingParticipants
                               ? "Memuat..."
@@ -456,9 +342,7 @@ export function TournamentInfo({
                           </span>
 
                           <div className="h-1.5 w-full max-w-24 overflow-hidden rounded-full bg-[#E8E8E8]">
-
-                            <div
-                              className="h-full rounded-full bg-[#914747] transition-all duration-500"
+                            <div className="h-full rounded-full bg-[#914747] transition-all duration-500"
                               style={{
                                 width: `${
                                   loadingParticipants
@@ -467,23 +351,16 @@ export function TournamentInfo({
                                 }%`,
                               }}
                             />
-
                           </div>
-
                         </div>
-
                       </td>
-
                     </tr>
                   );
                 })}
 
                 {filteredClasses.length === 0 && (
                   <tr>
-                    <td
-                      colSpan={4}
-                      className="px-5 py-8 text-center text-[#9BA3AA]"
-                    >
+                    <td colSpan={4} className="px-5 py-8 text-center text-[#9BA3AA]">
                       Belum ada pertandingan untuk kategori ini.
                     </td>
                   </tr>
@@ -505,10 +382,6 @@ export function TournamentInfo({
     </section>
   );
 }
-
-// ==================================
-// INFORMATION ROW
-// ==================================
 
 function InfoRow({
   label,

@@ -64,11 +64,7 @@ export default async function LiveScorePage({
       <Navbar />
 
       <section className="relative min-h-[250px] overflow-hidden sm:min-h-[300px] lg:h-[360px] lg:min-h-0">
-        <Image
-          src="/hero-detail.png"
-          alt="Badminton"
-          fill
-          priority
+        <Image src="/hero-detail.png" alt="Badminton" fill priority
           sizes="100vw"
           className="object-cover"
         />
@@ -81,9 +77,7 @@ export default async function LiveScorePage({
               {tournament.nama}
             </h1>
 
-            <Link
-              href={`/turnamen/${tournament.id}/live-score`}
-              aria-label="Lihat live score turnamen"
+            <Link href={`/turnamen/${tournament.id}/live-score`} aria-label="Lihat live score turnamen"
               className="mt-4 inline-flex items-center gap-2 rounded-lg bg-[#c61818] px-4 py-2.5 text-xs font-semibold text-white shadow transition hover:bg-[#5d2020] sm:mt-5 sm:px-5 sm:text-sm"
             >
               <span className="h-2 w-2 shrink-0 rounded-full bg-white" />

@@ -278,7 +278,6 @@ export function TournamentDraw({
     return () => controller.abort();
   }, [tournamentId]);
 
-  // Ambil draw, pertandingan, dan data pendaftaran
   useEffect(() => {
     if (!selectedClassId) {
       setDraw(null);
@@ -409,7 +408,6 @@ export function TournamentDraw({
     setSelectedClassId(selected.id);
   }
 
-  // Susun bracket dan tambahkan slot BYE dari data draw
   const visibleRounds = useMemo<DisplayRound[]>(() => {
     if (!draw || matches.length === 0) return [];
 
@@ -546,7 +544,6 @@ export function TournamentDraw({
         )}
       </div>
 
-      {/* Filter sektor */}
       <div className="mt-5 flex flex-wrap gap-2">
         {sectors.map((sector) => (
           <FilterButton
@@ -558,7 +555,6 @@ export function TournamentDraw({
         ))}
       </div>
 
-      {/* Filter kategori usia */}
       {availableAges.length > 0 && (
         <div className="mt-4 flex flex-wrap items-center gap-2">
           <span className="mr-1 text-xs font-medium text-[#68737B]">
@@ -566,10 +562,7 @@ export function TournamentDraw({
           </span>
 
           {availableAges.map((age) => (
-            <button
-              key={age}
-              type="button"
-              onClick={() => handleAgeChange(age)}
+            <button key={age} type="button" onClick={() => handleAgeChange(age)}
               className={`rounded-md border px-4 py-2 text-xs font-semibold transition ${
                 selectedAge === age
                   ? "border-[#3D5261] bg-[#3D5261] text-white"
@@ -582,7 +575,6 @@ export function TournamentDraw({
         </div>
       )}
 
-      {/* Informasi kelas */}
       {selectedClass && (
         <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 rounded-lg border border-[#E0E4E6] bg-[#F7F8F8] px-4 py-3">
           <div>
@@ -618,7 +610,6 @@ export function TournamentDraw({
         </div>
       )}
 
-      {/* Bracket */}
       <div className="mt-6 overflow-hidden rounded-xl border border-[#E0E4E6] bg-white">
         {loadingClasses || loadingDraw ? (
           <div className="flex min-h-[300px] flex-col items-center justify-center gap-3">
@@ -664,27 +655,18 @@ export function TournamentDraw({
                 height: bracketHeight,
               }}
             >
-              {/* Garis penghubung */}
               {visibleRounds.map((round, index) => {
                 if (index === visibleRounds.length - 1) {
                   return null;
                 }
 
                 return (
-                  <Lines
-                    key={`lines-${round.key}`}
-                    round={index}
-                    matchCount={round.slots.length}
-                  />
+                  <Lines key={`lines-${round.key}`} round={index} matchCount={round.slots.length}/>
                 );
               })}
 
-              {/* Kolom babak */}
               {visibleRounds.map((round, roundIndex) => (
-                <div
-                  key={round.key}
-                  className="absolute left-0 top-0"
-                  style={{
+                <div key={round.key} className="absolute left-0 top-0" style={{
                     width: COLUMN_WIDTH,
                     left: roundIndex * COLUMN_WIDTH,
                   }}
@@ -696,10 +678,7 @@ export function TournamentDraw({
                   </div>
 
                   {round.slots.map((slot, index) => (
-                    <div
-                      key={`${round.key}-${slot.nomor}`}
-                      className="absolute"
-                      style={{
+                    <div key={`${round.key}-${slot.nomor}`} className="absolute" style={{
                         left: 22,
                         top: getTop(
                           slot.nomor - 1,

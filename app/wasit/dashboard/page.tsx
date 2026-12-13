@@ -264,7 +264,6 @@ export default function WasitDashboardPage() {
     <main className="min-h-screen bg-[#F5F7F9] text-[#293B46]">
       <WasitNavbar />
 
-      {/* HERO */}
       <section className="relative overflow-hidden bg-[#243B4D]">
         <div className="pointer-events-none absolute -right-24 -top-32 h-96 w-96 rounded-full border-[55px] border-white/[0.035]" />
         <div className="pointer-events-none absolute -bottom-44 right-[28%] h-80 w-80 rounded-full bg-[#7898AC]/10 blur-3xl" />
@@ -304,7 +303,6 @@ export default function WasitDashboardPage() {
       </section>
 
       <div className="relative mx-auto -mt-9 max-w-[1440px] px-5 pb-10 sm:px-8 lg:px-12">
-        {/* STATISTICS */}
         <section className="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-5">
           <WasitStatCard
             label="Total Pertandingan"
@@ -335,7 +333,6 @@ export default function WasitDashboardPage() {
           />
         </section>
 
-        {/* MATCH SECTION */}
         <section id="live-score" className="mt-12 scroll-mt-28 sm:mt-14">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
@@ -359,19 +356,12 @@ export default function WasitDashboardPage() {
             </div>
           </div>
 
-          {/* SEARCH & FILTER */}
           <div className="mt-6 rounded-2xl border border-[#E7ECF0] bg-white p-4 shadow-[0_3px_14px_rgba(35,59,77,0.035)] sm:p-5">
             <div className="flex flex-col gap-4">
               <div className="relative w-full">
-                <FiSearch
-                  size={17}
-                  className="absolute left-4 top-1/2 -translate-y-1/2 text-[#9AA8B1]"
-                />
+                <FiSearch size={17} className="absolute left-4 top-1/2 -translate-y-1/2 text-[#9AA8B1]"/>
 
-                <input
-                  type="text"
-                  value={search}
-                  onChange={(e) => setSearch(e.target.value)}
+                <input type="text" value={search} onChange={(e) => setSearch(e.target.value)}
                   placeholder="Cari turnamen, pemain, kategori, atau court..."
                   className="h-11 w-full rounded-xl border border-[#E7ECF0] bg-[#F8FAFB] pl-11 pr-4 text-sm text-[#344A58] outline-none transition placeholder:text-[#A4AFB7] focus:border-[#9BB0BE] focus:bg-white"
                 />
@@ -380,9 +370,7 @@ export default function WasitDashboardPage() {
               <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
                 <div className="flex gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0">
                   {filters.map((item) => (
-                    <button
-                      key={item}
-                      type="button"
+                    <button key={item} type="button"
                       onClick={() => setFilter(item)}
                       className={`shrink-0 rounded-lg px-4 py-2.5 text-xs font-medium transition ${
                         filter === item
@@ -406,7 +394,6 @@ export default function WasitDashboardPage() {
             </div>
           </div>
 
-          {/* LOADING */}
           {loading && (
             <div className="mt-6 rounded-2xl border border-[#E7ECF0] bg-white px-5 py-16 text-center">
               <div className="mx-auto h-9 w-9 animate-spin rounded-full border-[3px] border-[#E8EDF0] border-t-[#526F82]" />
@@ -419,7 +406,6 @@ export default function WasitDashboardPage() {
             </div>
           )}
 
-          {/* ERROR */}
           {!loading && error && (
             <div className="mt-6 rounded-2xl border border-[#F0DEDE] bg-white p-8 text-center">
               <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-[#FAEEEE] text-[#B45B5B]">
@@ -434,9 +420,7 @@ export default function WasitDashboardPage() {
                 {error}
               </p>
 
-              <button
-                type="button"
-                onClick={() => window.location.reload()}
+              <button type="button" onClick={() => window.location.reload()}
                 className="mt-5 inline-flex items-center gap-2 rounded-xl bg-[#243B4D] px-5 py-2.5 text-xs font-medium text-white transition hover:bg-[#314F64]"
               >
                 Coba Lagi
@@ -445,20 +429,14 @@ export default function WasitDashboardPage() {
             </div>
           )}
 
-          {/* MATCH LIST */}
           {!loading && !error && filteredMatches.length > 0 && (
             <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3 xl:gap-5">
               {filteredMatches.map((match, index) => (
-                <WasitMatchCard
-                  key={match.id}
-                  match={match}
-                  index={index}
-                />
+                <WasitMatchCard key={match.id} match={match} index={index} />
               ))}
             </div>
           )}
 
-          {/* EMPTY STATE */}
           {!loading && !error && filteredMatches.length === 0 && (
             <div className="mt-6 rounded-2xl border border-[#E7ECF0] bg-white px-5 py-16 text-center">
               <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#EEF3F6] text-[#7893A4]">
@@ -493,7 +471,6 @@ export default function WasitDashboardPage() {
           )}
         </section>
 
-        {/* FOOTER */}
         <footer className="mt-14 flex flex-col items-center justify-between gap-2 border-t border-[#E3E9ED] py-6 text-[11px] text-[#A0ABB2] sm:flex-row">
           <p>© 2026 Shuttler Badminton Management System</p>
           <p className="font-medium tracking-wider">REFEREE PANEL</p>

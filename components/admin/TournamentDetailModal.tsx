@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
@@ -109,10 +108,7 @@ const getStatus = (status?: string) => {
   }
 };
 
-export function TournamentDetailModal({
-  tournamentId,
-  onClose,
-}: Props) {
+export function TournamentDetailModal({ tournamentId, onClose }: Props) {
   const [tournament, setTournament] = useState<Tournament | null>(null);
   const [classes, setClasses] = useState<TournamentClass[]>([]);
   const [activeCategory, setActiveCategory] = useState("");
@@ -161,32 +157,26 @@ export function TournamentDetailModal({
       [...new Set(classes.map((item) => item.kategori_usia))]
         .filter(Boolean)
         .sort((a, b) => a.localeCompare(b, "id", { numeric: true })),
-    [classes]
+    [classes],
   );
 
   useEffect(() => {
     setActiveCategory((current) =>
-      categories.includes(current) ? current : categories[0] || ""
+      categories.includes(current) ? current : categories[0] || "",
     );
   }, [categories]);
 
   const filteredClasses = useMemo(
     () => classes.filter((item) => item.kategori_usia === activeCategory),
-    [classes, activeCategory]
+    [classes, activeCategory],
   );
 
   const status = getStatus(tournament?.status);
 
   return (
-    <div
-      className="fixed inset-0 z-[100] flex items-center justify-center bg-[#17232d]/55 p-3 backdrop-blur-[3px] sm:p-5"
-      onClick={onClose}
-    >
-      <div
-        className="flex max-h-[88vh] w-full max-w-[850px] flex-col overflow-hidden rounded-2xl bg-[#fffdfb] shadow-2xl"
-        onClick={(e) => e.stopPropagation()}
-      >
-        {/* HEADER */}
+    <div className="fixed inset-0 z-[100] flex items-center justify-center bg-[#17232d]/55 p-3 backdrop-blur-[3px] sm:p-5" onClick={onClose}>
+      <div className="flex max-h-[88vh] w-full max-w-[850px] flex-col overflow-hidden rounded-2xl bg-[#fffdfb] shadow-2xl"
+        onClick={(e) => e.stopPropagation()}>
         <div className="flex shrink-0 items-center justify-between border-b border-[#eee8e4] px-4 py-4 sm:px-7">
           <div className="flex min-w-0 items-center gap-2 text-xs text-[#89817d] sm:text-sm">
             <span className="truncate">Manajemen Turnamen</span>
@@ -196,16 +186,13 @@ export function TournamentDetailModal({
             </span>
           </div>
 
-          <button
-            onClick={onClose}
-            aria-label="Tutup modal"
+          <button onClick={onClose} aria-label="Tutup modal"
             className="ml-3 flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-[#77716d] transition hover:bg-[#f3eeeb] hover:text-[#914747]"
           >
             <FiX size={20} />
           </button>
         </div>
 
-        {/* CONTENT */}
         <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
           {loading ? (
             <div className="flex min-h-[350px] flex-col items-center justify-center gap-3">
@@ -222,10 +209,7 @@ export function TournamentDetailModal({
               </h3>
               <p className="mt-2 text-sm text-[#817873]">{error}</p>
 
-              <button
-                onClick={onClose}
-                className="mt-5 rounded-lg bg-[#914747] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#783939]"
-              >
+              <button onClick={onClose} className="mt-5 rounded-lg bg-[#914747] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#783939]">
                 Tutup
               </button>
             </div>
@@ -235,16 +219,13 @@ export function TournamentDetailModal({
             </div>
           ) : (
             <>
-              {/* TOURNAMENT IDENTITY */}
               <section className="px-4 py-5 sm:px-7 sm:py-7">
                 <div className="mb-3 flex flex-wrap items-center gap-2">
                   <span className="text-[11px] font-semibold uppercase tracking-wider text-[#a18c84]">
                     Tournament #{tournament.id}
                   </span>
 
-                  <span
-                    className={`rounded-full px-3 py-1 text-[10px] font-semibold ${status.style}`}
-                  >
+                  <span className={`rounded-full px-3 py-1 text-[10px] font-semibold ${status.style}`}>
                     {status.label}
                   </span>
                 </div>
@@ -254,17 +235,11 @@ export function TournamentDetailModal({
                 </h2>
 
                 <div className="mt-3 flex items-start gap-2 text-sm text-[#766c67]">
-                  <FiMapPin
-                    className="mt-0.5 shrink-0 text-[#914747]"
-                    size={16}
-                  />
-                  <span>
-                    {tournament.venue || "Venue belum ditentukan"}
-                  </span>
+                  <FiMapPin className="mt-0.5 shrink-0 text-[#914747]" size={16}/>
+                  <span>{tournament.venue || "Venue belum ditentukan"}</span>
                 </div>
               </section>
 
-              {/* EVENT PERIOD */}
               <section className="mx-4 rounded-xl bg-[#24394b] p-4 text-white sm:mx-7 sm:p-6">
                 <div className="mb-4 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-white/65">
                   <FiCalendar size={15} />
@@ -273,9 +248,7 @@ export function TournamentDetailModal({
 
                 <div className="grid grid-cols-2 gap-4">
                   <div className="min-w-0">
-                    <p className="text-[11px] text-white/55">
-                      Tanggal Mulai
-                    </p>
+                    <p className="text-[11px] text-white/55">Tanggal Mulai</p>
                     <p className="mt-1 text-sm font-semibold sm:text-base">
                       {formatDate(tournament.tanggal_mulai)}
                     </p>
@@ -292,12 +265,8 @@ export function TournamentDetailModal({
                 </div>
               </section>
 
-              {/* GENERAL INFORMATION */}
               <section className="px-4 py-6 sm:px-7 sm:py-7">
-                <SectionTitle
-                  title="Informasi Turnamen"
-                  description="Informasi umum penyelenggaraan turnamen."
-                />
+                <SectionTitle title="Informasi Turnamen" description="Informasi umum penyelenggaraan turnamen."/>
 
                 <div className="mt-5 grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-x-8">
                   <InfoItem
@@ -328,29 +297,16 @@ export function TournamentDetailModal({
 
               <Divider />
 
-              {/* REGISTRATION PERIOD */}
               <section className="px-4 py-6 sm:px-7 sm:py-7">
-                <SectionTitle
-                  icon={<FiClock size={18} />}
-                  title="Periode Pendaftaran"
-                />
-
+                <SectionTitle icon={<FiClock size={18} />} title="Periode Pendaftaran"/>
                 <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
-                  <DateCard
-                    label="Pendaftaran Dibuka"
-                    date={tournament.start_regist}
-                  />
-
-                  <DateCard
-                    label="Pendaftaran Ditutup"
-                    date={tournament.end_regist}
-                  />
+                  <DateCard label="Pendaftaran Dibuka" date={tournament.start_regist}/>
+                  <DateCard label="Pendaftaran Ditutup" date={tournament.end_regist}/>
                 </div>
               </section>
 
               <Divider />
 
-              {/* TOURNAMENT CLASSES */}
               <section className="px-6 py-7 sm:px-8">
                 <div className="mb-5 flex items-start justify-between gap-4">
                   <div>
@@ -372,12 +328,9 @@ export function TournamentDetailModal({
 
                 {categories.length > 0 ? (
                   <>
-                    {/* CATEGORY TABS */}
                     <div className="mb-5 flex gap-2 overflow-x-auto border-b border-[#eee8e4]">
                       {categories.map((category) => (
-                        <button
-                          key={category}
-                          onClick={() => setActiveCategory(category)}
+                        <button key={category} onClick={() => setActiveCategory(category)}
                           className={`shrink-0 border-b-2 px-4 py-3 text-sm transition ${
                             activeCategory === category
                               ? "border-[#914747] font-semibold text-[#914747]"
@@ -389,13 +342,9 @@ export function TournamentDetailModal({
                       ))}
                     </div>
 
-                    {/* CLASS LIST */}
                     <div className="divide-y divide-[#eee8e4]">
                       {filteredClasses.map((item, index) => (
-                        <div
-                          key={item.id ?? `${item.sektor}-${index}`}
-                          className="flex flex-wrap items-center justify-between gap-4 py-4"
-                        >
+                        <div key={item.id ?? `${item.sektor}-${index}`} className="flex flex-wrap items-center justify-between gap-4 py-4">
                           <div>
                             <p className="text-sm font-semibold text-[#39312e]">
                               {item.sektor}
@@ -430,10 +379,7 @@ export function TournamentDetailModal({
                   </>
                 ) : (
                   <div className="rounded-xl border border-dashed border-[#e5d9d4] py-10 text-center">
-                    <FiAward
-                      size={28}
-                      className="mx-auto mb-2 text-[#c3aaa1]"
-                    />
+                    <FiAward size={28} className="mx-auto mb-2 text-[#c3aaa1]"/>
                     <p className="text-sm font-semibold text-[#5e5550]">
                       Belum ada kategori turnamen
                     </p>
@@ -446,7 +392,6 @@ export function TournamentDetailModal({
             </>
           )}
         </div>
-
       </div>
     </div>
   );
@@ -464,9 +409,7 @@ function SectionTitle({
   return (
     <div className="min-w-0">
       <div className="flex items-center gap-2">
-        {icon && (
-          <span className="shrink-0 text-[#914747]">{icon}</span>
-        )}
+        {icon && <span className="shrink-0 text-[#914747]">{icon}</span>}
 
         <h3 className="text-sm font-bold text-[#39312e] sm:text-base">
           {title}
@@ -508,13 +451,7 @@ function InfoItem({
   );
 }
 
-function DateCard({
-  label,
-  date,
-}: {
-  label: string;
-  date?: string;
-}) {
+function DateCard({ label, date }: { label: string; date?: string }) {
   return (
     <div className="rounded-xl border border-[#eee8e4] p-4">
       <p className="text-xs text-[#948984]">{label}</p>
@@ -527,7 +464,5 @@ function DateCard({
 }
 
 function Divider() {
-  return (
-    <div className="mx-4 border-t border-[#eee8e4] sm:mx-7" />
-  );
+  return <div className="mx-4 border-t border-[#eee8e4] sm:mx-7" />;
 }

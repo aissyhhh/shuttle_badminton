@@ -1,4 +1,3 @@
-
 import { NextRequest, NextResponse } from "next/server";
 
 export function middleware(request: NextRequest) {
@@ -13,9 +12,7 @@ export function middleware(request: NextRequest) {
   const isLoginPage = pathname === "/admin/login";
   const isForgotPassword = pathname === "/admin/lupa-password";
 
-  // Halaman login dan lupa password bisa diakses tanpa login
   if (isLoginPage || isForgotPassword) {
-    // Jika sudah login, arahkan ke dashboard sesuai role
     if (token && role === "admin") {
       return NextResponse.redirect(new URL("/admin", request.url));
     }
@@ -29,14 +26,13 @@ export function middleware(request: NextRequest) {
     return NextResponse.next();
   }
 
-  // Semua halaman admin dan wasit wajib login
   if ((isAdminRoute || isWasitRoute) && !token) {
     return NextResponse.redirect(
       new URL("/admin/login", request.url)
     );
   }
 
-  // Halaman admin hanya boleh diakses admin
+  // hlmn admin hanya boleh diakses admin
   if (isAdminRoute && role !== "admin") {
     if (role === "wasit" && token) {
       return NextResponse.redirect(
@@ -49,7 +45,7 @@ export function middleware(request: NextRequest) {
     );
   }
 
-  // Halaman wasit hanya boleh diakses wasit
+  // hlaman wasit hanya boleh diakses wasit
   if (isWasitRoute && role !== "wasit") {
     if (role === "admin" && token) {
       return NextResponse.redirect(

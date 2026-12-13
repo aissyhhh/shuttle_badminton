@@ -1,4 +1,3 @@
-
 "use client";
 
 import Image from "next/image";
@@ -163,11 +162,7 @@ function PlayerPhoto({
       className={`relative shrink-0 overflow-hidden rounded-xl bg-gray-100 ${sizeClass}`}
     >
       {imageUrl ? (
-        <Image
-          src={imageUrl}
-          alt={name}
-          fill
-          unoptimized
+        <Image src={imageUrl} alt={name} fill unoptimized
           sizes={size === "large" ? "112px" : "80px"}
           className="object-cover"
         />
@@ -199,15 +194,8 @@ export function PlayerDetailModal({
       : [];
 
   return (
-    <div
-      className="fixed inset-0 z-[100] flex items-center justify-center bg-black/50 p-3 sm:p-5"
-      onClick={onClose}
-    >
-      <div
-        className="flex max-h-[92vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl bg-white shadow-xl"
-        onClick={(e) => e.stopPropagation()}
-      >
-        {/* HEADER */}
+    <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/50 p-3 sm:p-5" onClick={onClose}>
+      <div className="flex max-h-[92vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl bg-white shadow-xl" onClick={(e) => e.stopPropagation()}>
         <div className="flex shrink-0 items-center justify-between bg-[#243B4D] px-5 py-4 text-white sm:px-6">
           <div>
             <h2 className="text-lg font-bold">Detail Pemain</h2>
@@ -216,19 +204,12 @@ export function PlayerDetailModal({
             </p>
           </div>
 
-          <button
-            type="button"
-            onClick={onClose}
-            className="rounded-lg p-2 transition hover:bg-white/10"
-            aria-label="Tutup modal"
-          >
+          <button type="button" onClick={onClose} className="rounded-lg p-2 transition hover:bg-white/10" aria-label="Tutup modal">
             <FiX size={22} />
           </button>
         </div>
 
         <div className="min-h-0 flex-1 space-y-6 overflow-y-auto p-4 sm:p-6">
- 
-          {/* RANKING DAN POIN */}
           <section>
             <SectionTitle icon={<FiTrendingUp />}>
               Ranking dan Poin
@@ -263,20 +244,14 @@ export function PlayerDetailModal({
             </div>
           </section>
 
-          {/* ANGGOTA TIM */}
           {members.length > 1 && (
             <section>
-              <SectionTitle icon={<FiUser />}>
-                Anggota Tim
-              </SectionTitle>
+              <SectionTitle icon={<FiUser />}>Anggota Tim</SectionTitle>
 
               <div className="rounded-2xl border border-gray-100 p-4 sm:p-5">
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   {members.slice(0, 2).map((member, index) => (
-                    <div
-                      key={member.id}
-                      className="flex min-w-0 items-center gap-3 rounded-xl bg-gray-50 p-3 sm:p-4"
-                    >
+                    <div key={member.id} className="flex min-w-0 items-center gap-3 rounded-xl bg-gray-50 p-3 sm:p-4">
                       <PlayerPhoto
                         image={member.gambar_diri}
                         name={member.nama}
@@ -303,11 +278,8 @@ export function PlayerDetailModal({
             </section>
           )}
 
-          {/* INFORMASI PENDAFTARAN */}
           <section>
-            <SectionTitle icon={<FiHash />}>
-              Informasi Pendaftaran
-            </SectionTitle>
+            <SectionTitle icon={<FiHash />}>Informasi Pendaftaran</SectionTitle>
 
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <InfoItem
@@ -324,19 +296,13 @@ export function PlayerDetailModal({
             </div>
           </section>
 
-          {/* RIWAYAT TURNAMEN */}
           <section>
-            <SectionTitle icon={<FiClock />}>
-              Riwayat Turnamen
-            </SectionTitle>
+            <SectionTitle icon={<FiClock />}>Riwayat Turnamen</SectionTitle>
 
             {history.length > 0 ? (
               <div className="space-y-3">
                 {history.map((item, index) => (
-                  <div
-                    key={item.pendaftaran_id ?? index}
-                    className="rounded-xl border border-gray-100 p-4"
-                  >
+                  <div key={item.pendaftaran_id ?? index} className="rounded-xl border border-gray-100 p-4">
                     <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-start">
                       <div className="min-w-0">
                         <h4 className="break-words font-semibold text-[#243B4D]">
@@ -350,7 +316,7 @@ export function PlayerDetailModal({
 
                       <span
                         className={`w-fit shrink-0 rounded-full px-3 py-1 text-xs font-semibold ${getStatusStyle(
-                          item.status_pendaftaran
+                          item.status_pendaftaran,
                         )}`}
                       >
                         {getStatusLabel(item.status_pendaftaran)}

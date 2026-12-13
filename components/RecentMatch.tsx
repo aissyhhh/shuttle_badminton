@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-
 const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:1337";
 
 interface Participant {
@@ -135,28 +134,28 @@ export function RecentMatch() {
 
             const games = match.game_pertandingan ?? [];
 
-const gameScores = games
-  .sort((a, b) => {
-    return Number(a.nomor_game || 0) - Number(b.nomor_game || 0);
-  })
-  .map((game, index) => ({
-    game: Number(game.nomor_game || index + 1),
-    score1: getGameScore(game, 1),
-    score2: getGameScore(game, 2),
-  }));
+            const gameScores = games
+              .sort((a, b) => {
+                return Number(a.nomor_game || 0) - Number(b.nomor_game || 0);
+              })
+              .map((game, index) => ({
+                game: Number(game.nomor_game || index + 1),
+                score1: getGameScore(game, 1),
+                score2: getGameScore(game, 2),
+              }));
 
-const score1 = gameScores.reduce(
-  (total, game) => total + game.score1,
-  0,
-);
+            const score1 = gameScores.reduce(
+              (total, game) => total + game.score1,
+              0,
+            );
 
-const score2 = gameScores.reduce(
-  (total, game) => total + game.score2,
-  0,
-);
+            const score2 = gameScores.reduce(
+              (total, game) => total + game.score2,
+              0,
+            );
 
-
-            return {games: gameScores,
+            return {
+              games: gameScores,
               id: match.id,
               tournament:
                 `${match.babak || "Pertandingan"} ${kelas?.sektor || ""} ${kelas?.kategori_usia || ""}`.trim(),
@@ -215,47 +214,37 @@ const score2 = gameScores.reduce(
         ) : (
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
             {matches.map((match) => (
-              <div
-                key={match.id}
-                className="min-w-0 overflow-hidden rounded-lg bg-white shadow-[0_3px_12px_rgba(130,63,63,0.12)]"
-              >
+              <div key={match.id} className="min-w-0 overflow-hidden rounded-lg bg-white shadow-[0_3px_12px_rgba(130,63,63,0.12)]">
                 <div className="flex items-center justify-between gap-3 bg-[#914D4D] px-4 py-3">
                   <div className="min-w-0">
-                    <h3 className="truncate text-sm font-semibold text-white">
-                      {match.tournament}
-                    </h3>
-
-                    <p className="text-[10px] text-white/70">
-                      {match.category}
-                    </p>
+                    <h3 className="truncate text-sm font-semibold text-white">{match.tournament}</h3>
+                    <p className="text-[10px] text-white/70">{match.category}</p>
                   </div>
 
-                  <span className="shrink-0 text-[10px] text-white/70">
-                    {match.date}
-                  </span>
+                  <span className="shrink-0 text-[10px] text-white/70">{match.date}</span>
                 </div>
 
                 <div className="space-y-1 p-2 sm:p-3">
-  <MatchPlayer
-    name={match.player1}
-    score={match.score1}
-    gameScores={match.games.map((game) => ({
-      game: game.game,
-      score: game.score1,
-    }))}
-    winner={match.score1 > match.score2}
-  />
+                  <MatchPlayer
+                    name={match.player1}
+                    score={match.score1}
+                    gameScores={match.games.map((game) => ({
+                      game: game.game,
+                      score: game.score1,
+                    }))}
+                    winner={match.score1 > match.score2}
+                  />
 
-  <MatchPlayer
-    name={match.player2}
-    score={match.score2}
-    gameScores={match.games.map((game) => ({
-      game: game.game,
-      score: game.score2,
-    }))}
-    winner={match.score2 > match.score1}
-  />
-</div>
+                  <MatchPlayer
+                    name={match.player2}
+                    score={match.score2}
+                    gameScores={match.games.map((game) => ({
+                      game: game.game,
+                      score: game.score2,
+                    }))}
+                    winner={match.score2 > match.score1}
+                  />
+                </div>
               </div>
             ))}
           </div>
@@ -282,33 +271,19 @@ function MatchPlayer({
   return (
     <div className="flex min-w-0 items-center justify-between gap-3 px-2 py-3 sm:px-4">
       <div className="min-w-0">
-        <p
-          className={`truncate text-sm font-medium ${
-            winner ? "text-[#823F3F]" : "text-[#756B6B]"
-          }`}
-        >
-          {name}
-        </p>
-
+        <p className={`truncate text-sm font-medium ${winner ? "text-[#823F3F]" : "text-[#756B6B]"}`}>{name}</p>
         <p className="text-[10px] text-[#756B6B]">Indonesia</p>
 
         <div className="mt-2 flex flex-wrap gap-1.5">
           {gameScores.map((game) => (
-            <span
-              key={game.game}
-              className="rounded-md bg-[#FAF3F3] px-2 py-1 text-[10px] font-medium text-[#823F3F]"
-            >
+            <span key={game.game} className="rounded-md bg-[#FAF3F3] px-2 py-1 text-[10px] font-medium text-[#823F3F]">
               Game {game.game}: {game.score}
             </span>
           ))}
         </div>
       </div>
 
-      <div
-        className={`shrink-0 text-lg font-bold ${
-          winner ? "text-[#823F3F]" : "text-[#756B6B]"
-        }`}
-      >
+      <div className={`shrink-0 text-lg font-bold ${winner ? "text-[#823F3F]" : "text-[#756B6B]"}`}>
         {score}
       </div>
     </div>
@@ -323,9 +298,7 @@ function getGameScore(game: Game, player: 1 | 2): number {
 
   for (const key of keys) {
     const value = game[key];
-
     if (typeof value === "number") return value;
-
     if (typeof value === "string" && value.trim() !== "") {
       const parsed = Number(value);
       if (!Number.isNaN(parsed)) return parsed;
@@ -345,7 +318,6 @@ function getCategoryName(sektor?: string, kategoriUsia?: string): string {
   };
 
   const category = categories[sektor || ""] || sektor || "Match";
-
   return kategoriUsia ? `${category} • ${kategoriUsia}` : category;
 }
 

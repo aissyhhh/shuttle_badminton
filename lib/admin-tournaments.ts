@@ -1,4 +1,3 @@
-
 export const API_URL = (
   process.env.NEXT_PUBLIC_API_URL || "http://localhost:1337"
 ).replace(/\/$/, "");
@@ -36,23 +35,13 @@ export interface TournamentClass {
   turnamen_id?: number;
 }
 
-export type TournamentPayload = Omit<
-  Tournament,
-  "id" | "status"
->;
-
-// ========================================
-// REQUEST API
-// ========================================
-
+export type TournamentPayload = Omit<Tournament, "id" | "status">;
 async function request<T>(
   endpoint: string,
-  options: RequestInit = {}
+  options: RequestInit = {},
 ): Promise<T> {
   const token =
-    typeof window !== "undefined"
-      ? localStorage.getItem("token")
-      : null;
+    typeof window !== "undefined" ? localStorage.getItem("token") : null;
 
   const headers = new Headers(options.headers);
 
@@ -75,25 +64,15 @@ async function request<T>(
   const result = await response.json().catch(() => null);
 
   if (!response.ok) {
-    throw new Error(
-      result?.message || `Request gagal (${response.status})`
-    );
+    throw new Error(result?.message || `Request gagal (${response.status})`);
   }
 
   return result as T;
 }
 
-// ========================================
-// UNWRAP RESPONSE
-// ========================================
-
 function unwrap<T>(result: any): T {
   return result?.data ?? result;
 }
-
-// ========================================
-// GET SEMUA TURNAMEN
-// ========================================
 
 export async function getTournaments(): Promise<Tournament[]> {
   const result = await request<any>("/turnamen");
@@ -103,42 +82,26 @@ export async function getTournaments(): Promise<Tournament[]> {
   return Array.isArray(data) ? data : [];
 }
 
-// ========================================
-// GET DETAIL TURNAMEN
-// ========================================
-
-export async function getTournamentById(
-  id: string
-): Promise<Tournament> {
+export async function getTournamentById(id: string): Promise<Tournament> {
   const result = await request<any>(`/turnamen/${id}`);
 
   return unwrap<Tournament>(result);
 }
 
-// ========================================
-// GET KELAS BERDASARKAN TURNAMEN
-// ========================================
-
 export async function getTournamentClasses(
-  tournamentId: number
+  tournamentId: number,
 ): Promise<TournamentClass[]> {
-  const result = await request<any>(
-    `/turnamen/${tournamentId}/kelas-turnamen`
-  );
+  const result = await request<any>(`/turnamen/${tournamentId}/kelas-turnamen`);
 
   const data = unwrap<TournamentClass[]>(result);
 
   return Array.isArray(data) ? data : [];
 }
 
-// ========================================
-// UPLOAD GAMBAR TURNAMEN
-// ========================================
-
 export async function uploadTournamentImage(
   tournamentId: number,
   file: File,
-  folderApp: "shuttler" | "shuttlehub" = "shuttler"
+  folderApp: "shuttler" | "shuttlehub" = "shuttler",
 ): Promise<string> {
   const formData = new FormData();
 
@@ -149,19 +112,15 @@ export async function uploadTournamentImage(
     {
       method: "POST",
       body: formData,
-    }
+    },
   );
 
   return result.gambar;
 }
 
-// ========================================
-// CREATE TURNAMEN
-// ========================================
-
 export async function createTournament(
   data: TournamentPayload,
-  classes: TournamentClass[]
+  classes: TournamentClass[],
 ): Promise<Tournament> {
   const result = await request<any>("/turnamen", {
     method: "POST",
@@ -172,40 +131,31 @@ export async function createTournament(
 
   if (!tournament?.id) {
     throw new Error(
-      "Turnamen berhasil dikirim, tetapi ID turnamen tidak ditemukan."
+      "Turnamen berhasil dikirim, tetapi ID turnamen tidak ditemukan.",
     );
   }
 
-  // CREATE KELAS TURNAMEN
   for (const item of classes) {
-    await request(
-      `/turnamen/${tournament.id}/kelas-turnamen`,
-      {
-        method: "POST",
-        body: JSON.stringify({
-          sektor: item.sektor,
-          kategori_usia: item.kategori_usia,
-          harga: Number(item.harga),
-          kapasitas: Number(item.kapasitas),
-        }),
-      }
-    );
+    await request(`/turnamen/${tournament.id}/kelas-turnamen`, {
+      method: "POST",
+      body: JSON.stringify({
+        sektor: item.sektor,
+        kategori_usia: item.kategori_usia,
+        harga: Number(item.harga),
+        kapasitas: Number(item.kapasitas),
+      }),
+    });
   }
 
   return tournament;
 }
 
-// ========================================
-// UPDATE TURNAMEN
-// ========================================
-
 export async function updateTournament(
   id: number,
   data: TournamentPayload,
   classes: TournamentClass[],
-  oldClasses: TournamentClass[]
+  oldClasses: TournamentClass[],
 ): Promise<void> {
-  // UPDATE INFORMASI TURNAMEN
   await request(`/turnamen/${id}`, {
     method: "PATCH",
     body: JSON.stringify(data),
@@ -219,19 +169,14 @@ export async function updateTournament(
     .map((item) => item.id)
     .filter((item): item is number => typeof item === "number");
 
-  // HAPUS KELAS YANG DIHILANGKAN
   for (const oldId of oldIds) {
     if (!newIds.includes(oldId)) {
-      await request(
-        `/turnamen/${id}/kelas-turnamen/${oldId}`,
-        {
-          method: "DELETE",
-        }
-      );
+      await request(`/turnamen/${id}/kelas-turnamen/${oldId}`, {
+        method: "DELETE",
+      });
     }
   }
 
-  // UPDATE ATAU CREATE KELAS
   for (const item of classes) {
     const payload = {
       sektor: item.sektor,
@@ -241,32 +186,20 @@ export async function updateTournament(
     };
 
     if (typeof item.id === "number") {
-      await request(
-        `/turnamen/${id}/kelas-turnamen/${item.id}`,
-        {
-          method: "PATCH",
-          body: JSON.stringify(payload),
-        }
-      );
+      await request(`/turnamen/${id}/kelas-turnamen/${item.id}`, {
+        method: "PATCH",
+        body: JSON.stringify(payload),
+      });
     } else {
-      await request(
-        `/turnamen/${id}/kelas-turnamen`,
-        {
-          method: "POST",
-          body: JSON.stringify(payload),
-        }
-      );
+      await request(`/turnamen/${id}/kelas-turnamen`, {
+        method: "POST",
+        body: JSON.stringify(payload),
+      });
     }
   }
 }
 
-// ========================================
-// BATALKAN TURNAMEN
-// ========================================
-
-export async function cancelTournament(
-  id: number
-): Promise<void> {
+export async function cancelTournament(id: number): Promise<void> {
   await request(`/turnamen/${id}`, {
     method: "PATCH",
     body: JSON.stringify({

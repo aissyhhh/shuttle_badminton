@@ -48,7 +48,6 @@ export default function AdminLoginPage() {
   return (
     <main className="flex min-h-screen items-center justify-center bg-[#F5F7F9] px-4 py-8 sm:px-6 lg:px-10">
       <div className="mx-auto grid w-full max-w-[1150px] items-center gap-8 lg:grid-cols-2 lg:gap-16">
-
         <section className="hidden lg:block">
           <h1 className="text-4xl font-bold leading-tight text-[#243B4D] xl:text-5xl">
             Sistem Manajemen
@@ -74,9 +73,7 @@ export default function AdminLoginPage() {
             </div>
 
             <div className="text-center">
-              <h2 className="text-2xl font-bold text-[#243B4D] sm:text-[28px]">
-                Selamat Datang!
-              </h2>
+              <h2 className="text-2xl font-bold text-[#243B4D] sm:text-[28px]">Selamat Datang!</h2>
               <p className="mt-2 text-sm leading-6 text-[#8794A1]">
                 Silakan masuk menggunakan akun Anda untuk melanjutkan.
               </p>
@@ -102,8 +99,7 @@ export default function AdminLoginPage() {
                 <div className="relative">
                   <FiLock className="absolute left-4 top-1/2 -translate-y-1/2 text-[#9AA6B2]" size={17} />
                   <input id="password" type={showPassword ? "text" : "password"} required autoComplete="current-password"
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
+                    value={password} onChange={(e) => setPassword(e.target.value)}
                     placeholder="Masukkan password Anda"
                     className="h-[50px] w-full rounded-xl border border-[#E2E8ED] bg-[#F8FAFC] pl-11 pr-12 text-sm text-[#243B4D] outline-none transition focus:border-[#8E0505] focus:bg-white focus:ring-2 focus:ring-[#8E0505]/10"
                   />

@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useState } from "react";
@@ -221,10 +220,6 @@ function getFileUrl(value?: string) {
   return `${API_URL}/${value.replace(/^\/+/, "")}`;
 }
 
-/* =========================================
-   AUTHENTICATED FILE HOOK
-========================================= */
-
 function useAuthenticatedFile(value?: string) {
   const [fileUrl, setFileUrl] = useState("");
   const [loading, setLoading] = useState(Boolean(value));
@@ -308,10 +303,6 @@ function useAuthenticatedFile(value?: string) {
   return { fileUrl, loading, error };
 }
 
-/* =========================================
-   MAIN MODAL
-========================================= */
-
 export function RegistrationDetailModal({
   registration,
   mode = "detail",
@@ -354,7 +345,6 @@ export function RegistrationDetailModal({
       setUpdating(true);
       await onUpdateStatus(currentRegistration, status);
     } catch {
-      // Error ditangani oleh halaman utama.
     } finally {
       setUpdating(false);
     }
@@ -466,15 +456,10 @@ export function RegistrationDetailModal({
   }
 
   return (
-    <div
-      className="fixed inset-0 z-[100] flex items-center justify-center bg-black/50 p-3 md:pl-[316px]"
-      onClick={onClose}
-    >
-      <div
-        className="flex max-h-[92vh] w-full max-w-[900px] flex-col overflow-hidden rounded-2xl bg-white shadow-2xl"
+    <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/50 p-3 md:pl-[316px]" onClick={onClose}>
+      <div className="flex max-h-[92vh] w-full max-w-[900px] flex-col overflow-hidden rounded-2xl bg-white shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* HEADER */}
         <div className="flex items-center justify-between border-b border-[#EDF0F2] px-6 py-5">
           <div>
             <h2 className="text-lg font-bold text-[#243B4D]">
@@ -487,9 +472,7 @@ export function RegistrationDetailModal({
             </p>
           </div>
 
-          <button
-            type="button"
-            onClick={onClose}
+          <button type="button" onClick={onClose}
             className="flex h-9 w-9 items-center justify-center rounded-lg text-[#84919D] transition hover:bg-[#F2F4F6]"
           >
             <FiX size={18} />
@@ -497,10 +480,8 @@ export function RegistrationDetailModal({
         </div>
 
         <div className="flex-1 overflow-y-auto p-6">
-          {/* SUMMARY */}
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <SummaryCard
-              label="Kode Pendaftaran"
+            <SummaryCard label="Kode Pendaftaran"
               value={
                 registration.kode_pendaftaran ||
                 `REG-${registration.id}`
@@ -517,51 +498,20 @@ export function RegistrationDetailModal({
               )}
             />
 
-            <SummaryCard
-              label="Tanggal Pendaftaran"
-              value={formatDate(registration.tanggal_daftar)}
-            />
-
-            <SummaryCard
-              label="Total Biaya"
-              value={formatCurrency(registration.total_biaya)}
-            />
+            <SummaryCard label="Tanggal Pendaftaran" value={formatDate(registration.tanggal_daftar)}/>
+            <SummaryCard label="Total Biaya" value={formatCurrency(registration.total_biaya)}/>
           </div>
 
-          {/* TOURNAMENT */}
-          <Section
-            title="Informasi Turnamen"
-            icon={<FiCalendar size={17} />}
-          >
+          <Section title="Informasi Turnamen" icon={<FiCalendar size={17} />}>
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-              <DetailItem
-                label="Nama Turnamen"
-                value={getTournamentName(registration)}
-              />
-
-              <DetailItem
-                label="Sektor"
-                value={kelas.sektor || "-"}
-              />
-
-              <DetailItem
-                label="Kategori Usia"
-                value={kelas.kategori_usia || "-"}
-              />
-
-              <DetailItem
-                label="Harga Kelas"
-                value={formatCurrency(kelas.harga)}
-              />
+              <DetailItem label="Nama Turnamen" value={getTournamentName(registration)}/>
+              <DetailItem label="Sektor" value={kelas.sektor || "-"}/>
+              <DetailItem label="Kategori Usia" value={kelas.kategori_usia || "-"}/>
+              <DetailItem label="Harga Kelas" value={formatCurrency(kelas.harga)}/>
             </div>
           </Section>
 
-          {/* PARTICIPANTS */}
-          <Section
-            title="Data Peserta"
-            icon={<FiUsers size={17} />}
-            subtitle={`${participants.length} peserta`}
-          >
+          <Section title="Data Peserta" icon={<FiUsers size={17} />} subtitle={`${participants.length} peserta`}>
             {participants.length === 0 ? (
               <EmptyState text="Data peserta tidak tersedia." />
             ) : (
@@ -583,7 +533,6 @@ export function RegistrationDetailModal({
             )}
           </Section>
 
-          {/* PAYMENT */}
           <Section
             title="Informasi Pembayaran"
             icon={<FiCreditCard size={17} />}
@@ -634,10 +583,7 @@ export function RegistrationDetailModal({
                     refundingPaymentId === Number(payment.id);
 
                   return (
-                    <div
-                      key={payment.id || index}
-                      className="rounded-xl border border-[#E8EBEF] p-4"
-                    >
+                    <div key={payment.id || index} className="rounded-xl border border-[#E8EBEF] p-4">
                       <div className="mb-4 flex items-center justify-between gap-3">
                         <p className="text-sm font-semibold text-[#243B4D]">
                           Pembayaran {index + 1}
@@ -660,23 +606,13 @@ export function RegistrationDetailModal({
                           })}
                         />
 
-                        <DetailItem
-                          label="Nominal Pembayaran"
+                        <DetailItem label="Nominal Pembayaran"
                           value={formatCurrency(
                             getPaymentAmount(payment)
                           )}
                         />
-
-                        <DetailItem
-                          label="Metode Pembayaran"
-                          value={getPaymentMethod(payment)}
-                        />
-
-                        <DetailItem
-                          label="ID Pembayaran"
-                          value={String(payment.id || "-")}
-                        />
-
+                        <DetailItem label="Metode Pembayaran" value={getPaymentMethod(payment)}/>
+                        <DetailItem label="ID Pembayaran" value={String(payment.id || "-")}/>
                         <DetailItem
                           label="Tanggal Pembayaran"
                           value={formatDate(
@@ -688,7 +624,6 @@ export function RegistrationDetailModal({
                         />
                       </div>
 
-                      {/* BUKTI PEMBAYARAN */}
                       <div className="mt-4">
                         <p className="mb-2 text-xs font-medium text-[#536A7E]">
                           Bukti Pembayaran
@@ -703,7 +638,6 @@ export function RegistrationDetailModal({
                         )}
                       </div>
 
-                      {/* REFUND */}
                       {canRefund && (
                         <div className="mt-5 rounded-xl border border-[#E8D5D5] bg-[#FCF7F7] p-4">
                           <div className="flex flex-wrap items-center justify-between gap-3">
@@ -732,15 +666,10 @@ export function RegistrationDetailModal({
                           {!isRefunded ? (
                             <>
                               <p className="mt-3 text-xs leading-relaxed text-[#7A858F]">
-                                Transfer pengembalian dana secara manual
-                                kepada peserta terlebih dahulu. Setelah
-                                transfer selesai, tandai refund sebagai
-                                berhasil.
+                                Transfer pengembalian dana secara manual kepada peserta terlebih dahulu. Setelah transfer selesai, tandai refund sebagai berhasil.
                               </p>
 
-                              <button
-                                type="button"
-                                onClick={() => processRefund(payment)}
+                              <button type="button"  onClick={() => processRefund(payment)}
                                 disabled={refundingPaymentId !== null}
                                 className="mt-4 w-full rounded-lg bg-[#8E0505] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#700404] disabled:cursor-not-allowed disabled:opacity-60"
                               >
@@ -757,7 +686,6 @@ export function RegistrationDetailModal({
                         </div>
                       )}
 
-                      {/* UBAH STATUS PEMBAYARAN */}
                       {isPaymentPending && (
                         <div className="mt-5 border-t border-[#EDF0F2] pt-4">
                           <p className="mb-3 text-xs font-medium text-[#536A7E]">
@@ -765,9 +693,7 @@ export function RegistrationDetailModal({
                           </p>
 
                           <div className="flex flex-wrap gap-2">
-                            <button
-                              type="button"
-                              disabled={updatingPaymentId !== null}
+                            <button type="button" disabled={updatingPaymentId !== null}
                               onClick={() =>
                                 changePaymentStatus(payment, "verified")
                               }
@@ -779,9 +705,7 @@ export function RegistrationDetailModal({
                                 : "Confirmed"}
                             </button>
 
-                            <button
-                              type="button"
-                              disabled={updatingPaymentId !== null}
+                            <button type="button" disabled={updatingPaymentId !== null}
                               onClick={() =>
                                 changePaymentStatus(payment, "rejected")
                               }
@@ -799,23 +723,12 @@ export function RegistrationDetailModal({
             )}
           </Section>
 
-          {/* EMAIL */}
-          <Section
-            title="Status Email"
-            icon={<FiMail size={17} />}
-          >
-            <DetailItem
-              label="Status Pengiriman"
-              value={registration.email_terkirim || "Belum Terkirim"}
-            />
+          <Section title="Status Email" icon={<FiMail size={17} />}>
+            <DetailItem label="Status Pengiriman" value={registration.email_terkirim || "Belum Terkirim"}/>
           </Section>
 
-          {/* EDIT STATUS */}
           {isEdit && (
-            <Section
-              title="Ubah Status Pendaftaran"
-              icon={<FiCheck size={17} />}
-            >
+            <Section title="Ubah Status Pendaftaran" icon={<FiCheck size={17} />}>
               <p className="mb-3 text-xs text-[#8A98A6]">
                 Pilih status terbaru untuk pendaftaran ini.
               </p>
@@ -851,16 +764,10 @@ export function RegistrationDetailModal({
             </Section>
           )}
         </div>
-
-        
       </div>
     </div>
   );
 }
-
-/* =========================================
-   AUTHENTICATED IMAGE
-========================================= */
 
 function AuthenticatedImage({
   value,
@@ -881,27 +788,16 @@ function AuthenticatedImage({
 
   if (error || !fileUrl) {
     return (
-      <div
-        className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#E8EDF1] text-[#60788A]"
-        title={error || "Foto tidak tersedia"}
-      >
+      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#E8EDF1] text-[#60788A]" title={error || "Foto tidak tersedia"}>
         <FiUser size={20} />
       </div>
     );
   }
 
   return (
-    <img
-      src={fileUrl}
-      alt={alt}
-      className="h-12 w-12 shrink-0 rounded-full border border-[#E8EBEF] object-cover"
-    />
+    <img src={fileUrl} alt={alt} className="h-12 w-12 shrink-0 rounded-full border border-[#E8EBEF] object-cover"/>
   );
 }
-
-/* =========================================
-   PAYMENT PROOF
-========================================= */
 
 function PaymentProofLink({ proof }: { proof: string }) {
   const { fileUrl, loading, error } = useAuthenticatedFile(proof);
@@ -934,10 +830,6 @@ function PaymentProofLink({ proof }: { proof: string }) {
   ) : null;
 }
 
-/* =========================================
-   SUMMARY CARD
-========================================= */
-
 function SummaryCard({
   label,
   value,
@@ -963,10 +855,6 @@ function SummaryCard({
     </div>
   );
 }
-
-/* =========================================
-   SECTION
-========================================= */
 
 function Section({
   title,
@@ -1002,10 +890,6 @@ function Section({
   );
 }
 
-/* =========================================
-   DETAIL ITEM
-========================================= */
-
 function DetailItem({
   label,
   value,
@@ -1026,10 +910,6 @@ function DetailItem({
   );
 }
 
-/* =========================================
-   EMPTY STATE
-========================================= */
-
 function EmptyState({ text }: { text: string }) {
   return (
     <div className="rounded-xl bg-[#F7F8FA] p-6 text-center text-sm text-[#8A98A6]">
@@ -1037,10 +917,6 @@ function EmptyState({ text }: { text: string }) {
     </div>
   );
 }
-
-/* =========================================
-   PARTICIPANT CARD
-========================================= */
 
 function ParticipantCard({
   participant,
@@ -1077,9 +953,7 @@ function ParticipantCard({
           </div>
         </div>
 
-        <button
-          type="button"
-          onClick={onToggle}
+        <button type="button" onClick={onToggle}
           className="inline-flex h-9 items-center justify-center rounded-lg border border-[#E1E6EA] px-3 text-xs font-medium text-[#536A7E] transition hover:border-[#914747] hover:text-[#914747]"
         >
           {showDetails ? "Tutup Detail" : "Lihat Detail"}
@@ -1087,8 +961,7 @@ function ParticipantCard({
       </div>
 
       <div className="grid grid-cols-1 gap-3 p-4 sm:grid-cols-2">
-        <DetailItem
-          label="Jenis Kelamin"
+        <DetailItem label="Jenis Kelamin"
           value={
             participant.jenis_kelamin === "L"
               ? "Laki-laki"
@@ -1098,134 +971,52 @@ function ParticipantCard({
           }
         />
 
-        <DetailItem
-          label="Tanggal Lahir"
-          value={formatDate(participant.tanggal_lahir)}
-        />
-
-        <DetailItem
-          label="Klub"
-          value={participant.nama_klub || "-"}
-        />
-
-        <DetailItem
-          label="Pelatih"
-          value={participant.nama_pelatih || "-"}
-        />
+        <DetailItem label="Tanggal Lahir" value={formatDate(participant.tanggal_lahir)}/>
+        <DetailItem label="Klub" value={participant.nama_klub || "-"}/>
+        <DetailItem label="Pelatih" value={participant.nama_pelatih || "-"}/>
       </div>
 
       {showDetails && (
         <div className="border-t border-[#EDF0F2] p-4">
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-            <DetailItem
-              label="Nama Panggilan"
-              value={participant.nama_panggilan || "-"}
-            />
-
-            <DetailItem
-              label="NIK"
-              value={participant.nik || "-"}
-            />
-
-            <DetailItem
-              label="Tempat Lahir"
-              value={participant.tempat_lahir || "-"}
-            />
-
-            <DetailItem
-              label="Pendidikan Terakhir"
-              value={participant.pendidikan_terakhir || "-"}
-            />
-
-            <DetailItem
-              label="Email"
-              value={participant.email || "-"}
-            />
-
-            <DetailItem
-              label="Nomor Telepon"
-              value={participant.nomor_tlp || "-"}
-            />
-
-            <DetailItem
-              label="Alamat"
-              value={participant.alamat || "-"}
-            />
+            <DetailItem label="Nama Panggilan" value={participant.nama_panggilan || "-"}/>
+            <DetailItem label="NIK" value={participant.nik || "-"}/>
+            <DetailItem label="Tempat Lahir" value={participant.tempat_lahir || "-"}/>
+            <DetailItem label="Pendidikan Terakhir" value={participant.pendidikan_terakhir || "-"}/>
+            <DetailItem label="Email" value={participant.email || "-"}/>
+            <DetailItem label="Nomor Telepon" value={participant.nomor_tlp || "-"}/>
+            <DetailItem label="Alamat" value={participant.alamat || "-"}/>
           </div>
 
-          {/* DATA ORANG TUA */}
           <div className="mt-5">
             <h4 className="mb-3 text-xs font-semibold text-[#243B4D]">
               Data Orang Tua
             </h4>
 
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-              <DetailItem
-                label="Nama Ayah"
-                value={participant.nama_ayah || "-"}
-              />
-
-              <DetailItem
-                label="Pekerjaan Ayah"
-                value={participant.pekerjaan_ayah || "-"}
-              />
-
-              <DetailItem
-                label="Telepon Ayah"
-                value={participant.nomor_tlp_ayah || "-"}
-              />
-
-              <DetailItem
-                label="Nama Ibu"
-                value={participant.nama_ibu || "-"}
-              />
-
-              <DetailItem
-                label="Pekerjaan Ibu"
-                value={participant.pekerjaan_ibu || "-"}
-              />
-
-              <DetailItem
-                label="Telepon Ibu"
-                value={participant.nomor_tlp_ibu || "-"}
-              />
+              <DetailItem label="Nama Ayah" value={participant.nama_ayah || "-"}/>
+              <DetailItem label="Pekerjaan Ayah" value={participant.pekerjaan_ayah || "-"}/>
+              <DetailItem label="Telepon Ayah" value={participant.nomor_tlp_ayah || "-"}/>
+              <DetailItem label="Nama Ibu" value={participant.nama_ibu || "-"}/>
+              <DetailItem label="Pekerjaan Ibu" value={participant.pekerjaan_ibu || "-"}/>
+              <DetailItem label="Telepon Ibu" value={participant.nomor_tlp_ibu || "-"}/>
             </div>
           </div>
 
-          {/* PRESTASI */}
           <div className="mt-5 grid grid-cols-1 gap-3">
-            <DetailItem
-              label="Riwayat Pertandingan"
-              value={participant.riwayat_pertandingan || "-"}
-            />
-
-            <DetailItem
-              label="Pencapaian Tertinggi"
-              value={participant.pencapaian_tertinggi || "-"}
-            />
+            <DetailItem label="Riwayat Pertandingan" value={participant.riwayat_pertandingan || "-"}/>
+            <DetailItem label="Pencapaian Tertinggi" value={participant.pencapaian_tertinggi || "-"}/>
           </div>
 
-          {/* DOKUMEN */}
           <div className="mt-5">
             <h4 className="mb-3 text-xs font-semibold text-[#243B4D]">
               Dokumen Peserta
             </h4>
 
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-              <DocumentCard
-                label="Foto Peserta"
-                value={participant.foto_peserta}
-              />
-
-              <DocumentCard
-                label="Foto Akte"
-                value={participant.foto_akte}
-              />
-
-              <DocumentCard
-                label="Foto KK"
-                value={participant.foto_kk}
-              />
+              <DocumentCard label="Foto Peserta" value={participant.foto_peserta}/>
+              <DocumentCard label="Foto Akte" value={participant.foto_akte}/>
+              <DocumentCard  label="Foto KK" value={participant.foto_kk}/>
             </div>
           </div>
         </div>
@@ -1233,10 +1024,6 @@ function ParticipantCard({
     </div>
   );
 }
-
-/* =========================================
-   DOCUMENT CARD
-========================================= */
 
 function DocumentCard({
   label,

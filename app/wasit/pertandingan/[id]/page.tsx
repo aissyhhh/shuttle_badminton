@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
@@ -6,7 +5,6 @@ import { useParams, useRouter } from "next/navigation";
 import {
   ArrowLeft,
   CalendarDays,
-  Clock3,
   MapPin,
   Trophy,
   Play,
@@ -101,9 +99,7 @@ export default function WasitMatchDetailPage() {
 
       const [detailResponse, scoreResponse] = await Promise.all([
         apiFetch<{ data: Match }>(`/pertandingan/${id}`),
-        apiFetch<{ data: Match }>(
-          `/pertandingan/${id}/live-score`
-        ),
+        apiFetch<{ data: Match }>(`/pertandingan/${id}/live-score`),
       ]);
 
       const detail = detailResponse.data;
@@ -130,7 +126,7 @@ export default function WasitMatchDetailPage() {
       setError(
         err instanceof Error
           ? err.message
-          : "Gagal mengambil data pertandingan"
+          : "Gagal mengambil data pertandingan",
       );
     } finally {
       setLoading(false);
@@ -166,37 +162,33 @@ export default function WasitMatchDetailPage() {
   }, [userId, loadMatch]);
 
   const assigned = match?.penugasan_wasit?.some(
-    (item) => Number(item.wasit_id) === userId
+    (item) => Number(item.wasit_id) === userId,
   );
 
   const player1 =
-    match?.peserta1?.map(
-      (player) => player.nama_panggilan || player.nama_lengkap
-    ).join(" / ") || "Peserta 1";
+    match?.peserta1
+      ?.map((player) => player.nama_panggilan || player.nama_lengkap)
+      .join(" / ") || "Peserta 1";
 
   const player2 =
-    match?.peserta2?.map(
-      (player) => player.nama_panggilan || player.nama_lengkap
-    ).join(" / ") || "Peserta 2";
+    match?.peserta2
+      ?.map((player) => player.nama_panggilan || player.nama_lengkap)
+      .join(" / ") || "Peserta 2";
 
   const winner1 = games.filter(
     (game) =>
       game.skor_peserta1 > game.skor_peserta2 &&
       game.skor_peserta1 >= 21 &&
-      (
-        game.skor_peserta1 === 30 ||
-        game.skor_peserta1 - game.skor_peserta2 >= 2
-      )
+      (game.skor_peserta1 === 30 ||
+        game.skor_peserta1 - game.skor_peserta2 >= 2),
   ).length;
 
   const winner2 = games.filter(
     (game) =>
       game.skor_peserta2 > game.skor_peserta1 &&
       game.skor_peserta2 >= 21 &&
-      (
-        game.skor_peserta2 === 30 ||
-        game.skor_peserta2 - game.skor_peserta1 >= 2
-      )
+      (game.skor_peserta2 === 30 ||
+        game.skor_peserta2 - game.skor_peserta1 >= 2),
   ).length;
 
   const matchWinner =
@@ -230,9 +222,7 @@ export default function WasitMatchDetailPage() {
       await loadMatch();
     } catch (err) {
       setError(
-        err instanceof Error
-          ? err.message
-          : "Gagal memulai pertandingan"
+        err instanceof Error ? err.message : "Gagal memulai pertandingan",
       );
     } finally {
       setStarting(false);
@@ -242,7 +232,7 @@ export default function WasitMatchDetailPage() {
   const handleScoreChange = (
     gameNumber: number,
     field: keyof ScoreInput,
-    value: string
+    value: string,
   ) => {
     if (!/^\d*$/.test(value)) return;
 
@@ -305,11 +295,7 @@ export default function WasitMatchDetailPage() {
 
       await loadMatch();
     } catch (err) {
-      setError(
-        err instanceof Error
-          ? err.message
-          : "Gagal menyimpan skor"
-      );
+      setError(err instanceof Error ? err.message : "Gagal menyimpan skor");
     } finally {
       setSavingGame(null);
     }
@@ -391,15 +377,12 @@ export default function WasitMatchDetailPage() {
 
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <p className="text-sm text-white/60">
-                DETAIL PERTANDINGAN
-              </p>
+              <p className="text-sm text-white/60">DETAIL PERTANDINGAN</p>
               <h1 className="mt-1 text-2xl font-bold md:text-3xl">
                 Pertandingan #{match.nomor_pertandingan}
               </h1>
               <p className="mt-2 text-sm text-white/70">
-                {match.turnamen?.nama || "Turnamen"} ·{" "}
-                {match.babak}
+                {match.turnamen?.nama || "Turnamen"} · {match.babak}
               </p>
             </div>
 
@@ -408,8 +391,8 @@ export default function WasitMatchDetailPage() {
                 isFinished
                   ? "bg-green-500/20 text-green-200"
                   : isOngoing
-                  ? "bg-blue-400/20 text-blue-100"
-                  : "bg-white/15 text-white"
+                    ? "bg-blue-400/20 text-blue-100"
+                    : "bg-white/15 text-white"
               }`}
             >
               {statusLabel[match.status_pertandingan] ||
@@ -459,9 +442,7 @@ export default function WasitMatchDetailPage() {
 
         <section className="overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm">
           <div className="border-b border-gray-100 px-5 py-4">
-            <h2 className="font-bold text-[#243B4D]">
-              Pemain Bertanding
-            </h2>
+            <h2 className="font-bold text-[#243B4D]">Pemain Bertanding</h2>
             <p className="mt-1 text-xs text-gray-400">
               Pertandingan tunggal atau ganda
             </p>
@@ -471,9 +452,7 @@ export default function WasitMatchDetailPage() {
             <PlayerCard name={player1} number={1} />
 
             <div className="text-center">
-              <span className="text-xl font-black text-[#914747]">
-                VS
-              </span>
+              <span className="text-xl font-black text-[#914747]">VS</span>
             </div>
 
             <PlayerCard name={player2} number={2} />
@@ -483,9 +462,7 @@ export default function WasitMatchDetailPage() {
         <section className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm">
           <div className="mb-5 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <h2 className="font-bold text-[#243B4D]">
-                Live Score
-              </h2>
+              <h2 className="font-bold text-[#243B4D]">Live Score</h2>
               <p className="mt-1 text-xs text-gray-400">
                 Input skor setiap game pertandingan
               </p>
@@ -525,19 +502,17 @@ export default function WasitMatchDetailPage() {
           <div className="space-y-4">
             {[1, 2, 3].map((gameNumber) => {
               const savedGame = games.find(
-                (game) => game.nomor_game === gameNumber
+                (game) => game.nomor_game === gameNumber,
               );
 
               const gameFinished =
                 savedGame &&
-                (
-                  (savedGame.skor_peserta1 >= 21 &&
-                    savedGame.skor_peserta1 - savedGame.skor_peserta2 >= 2) ||
+                ((savedGame.skor_peserta1 >= 21 &&
+                  savedGame.skor_peserta1 - savedGame.skor_peserta2 >= 2) ||
                   (savedGame.skor_peserta2 >= 21 &&
                     savedGame.skor_peserta2 - savedGame.skor_peserta1 >= 2) ||
                   savedGame.skor_peserta1 === 30 ||
-                  savedGame.skor_peserta2 === 30
-                );
+                  savedGame.skor_peserta2 === 30);
 
               return (
                 <div
@@ -572,7 +547,7 @@ export default function WasitMatchDetailPage() {
                           handleScoreChange(
                             gameNumber,
                             "skor_peserta1",
-                            e.target.value
+                            e.target.value,
                           )
                         }
                         className="w-full rounded-xl border border-gray-200 bg-gray-50 px-3 py-3 text-center text-2xl font-bold text-[#243B4D] outline-none focus:border-[#243B4D] disabled:opacity-60"
@@ -597,7 +572,7 @@ export default function WasitMatchDetailPage() {
                           handleScoreChange(
                             gameNumber,
                             "skor_peserta2",
-                            e.target.value
+                            e.target.value,
                           )
                         }
                         className="w-full rounded-xl border border-gray-200 bg-gray-50 px-3 py-3 text-center text-2xl font-bold text-[#243B4D] outline-none focus:border-[#243B4D] disabled:opacity-60"
@@ -627,9 +602,7 @@ export default function WasitMatchDetailPage() {
           {isFinished && (
             <div className="mt-5 rounded-xl border border-green-200 bg-green-50 p-4 text-center">
               <Trophy className="mx-auto mb-2 text-green-600" size={28} />
-              <h3 className="font-bold text-green-800">
-                Pertandingan Selesai
-              </h3>
+              <h3 className="font-bold text-green-800">Pertandingan Selesai</h3>
               <p className="mt-1 text-sm text-green-700">
                 Pemenang: {matchWinner || "Lihat hasil pertandingan"}
               </p>
@@ -717,20 +690,12 @@ function InfoCard({
         {icon}
       </div>
       <p className="text-xs text-gray-400">{label}</p>
-      <p className="mt-1 text-sm font-semibold text-[#243B4D]">
-        {value}
-      </p>
+      <p className="mt-1 text-sm font-semibold text-[#243B4D]">{value}</p>
     </div>
   );
 }
 
-function PlayerCard({
-  name,
-  number,
-}: {
-  name: string;
-  number: number;
-}) {
+function PlayerCard({ name, number }: { name: string; number: number }) {
   return (
     <div className="rounded-xl bg-[#F5F7F9] p-5 text-center">
       <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-[#243B4D]/10 text-[#243B4D]">

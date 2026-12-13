@@ -1,4 +1,3 @@
-
 "use client";
 
 import {
@@ -105,29 +104,16 @@ function formatViolationTime(value: string) {
   });
 }
 
-export function LiveScoreDetailModal({
-  match,
-  onClose,
-  onToggle,
-}: Props) {
+export function LiveScoreDetailModal({ match, onClose, onToggle }: Props) {
   const canPublish = match.status_pertandingan === "berlangsung";
   const status = statusInfo[match.status_pertandingan];
 
   const games = Array.isArray(match.games) ? match.games : [];
-  const violations = Array.isArray(match.pelanggaran)
-    ? match.pelanggaran
-    : [];
+  const violations = Array.isArray(match.pelanggaran) ? match.pelanggaran : [];
 
   return (
-    <div
-      className="fixed inset-0 z-[100] flex items-center justify-center bg-black/40 p-4 md:pl-[250px]"
-      onClick={onClose}
-    >
-      <div
-        className="max-h-[90vh] w-full max-w-[620px] overflow-y-auto rounded-xl bg-white shadow-xl"
-        onClick={(e) => e.stopPropagation()}
-      >
-        {/* HEADER */}
+    <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/40 p-4 md:pl-[250px]" onClick={onClose}>
+      <div className="max-h-[90vh] w-full max-w-[620px] overflow-y-auto rounded-xl bg-white shadow-xl" onClick={(e) => e.stopPropagation()}>
         <div className="flex items-center justify-between border-b border-[#EDF0F2] px-5 py-4">
           <div>
             <p className="text-[11px] font-medium text-[#914747]">
@@ -147,7 +133,6 @@ export function LiveScoreDetailModal({
         </div>
 
         <div className="space-y-5 p-5">
-          {/* TURNAMEN */}
           <div>
             <p className="text-xs text-[#8997A5]">Turnamen</p>
             <p className="mt-1 text-sm font-semibold text-[#243B4D]">
@@ -167,7 +152,6 @@ export function LiveScoreDetailModal({
             </div>
           </div>
 
-          {/* PEMAIN */}
           <div className="rounded-xl border border-[#E8EBEF] p-4">
             <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-3">
               <div className="text-center">
@@ -194,7 +178,6 @@ export function LiveScoreDetailModal({
             </div>
           </div>
 
-          {/* STATUS */}
           <div className="flex flex-wrap items-center gap-6">
             <div>
               <p className="mb-1.5 text-xs text-[#8997A5]">
@@ -214,7 +197,6 @@ export function LiveScoreDetailModal({
             </div>
           </div>
 
-          {/* SKOR */}
           <div>
             <h3 className="mb-2 text-sm font-semibold text-[#243B4D]">
               Skor Pertandingan
@@ -252,7 +234,6 @@ export function LiveScoreDetailModal({
             )}
           </div>
 
-          {/* PELANGGARAN */}
           <div>
             <div className="mb-2 flex items-center gap-2">
               <FiAlertCircle size={15} className="text-[#914747]" />
@@ -303,15 +284,9 @@ export function LiveScoreDetailModal({
                           </p>
 
                           <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-[10px] text-[#947D75]">
-                            <span>
-                              Pemain: {playerName}
-                            </span>
-                            <span>
-                              Game {item.nomor_game}
-                            </span>
-                            <span>
-                              {formatViolationTime(item.waktu)}
-                            </span>
+                            <span>Pemain: {playerName}</span>
+                            <span>Game {item.nomor_game}</span>
+                            <span>{formatViolationTime(item.waktu)}</span>
                           </div>
                         </div>
                       </div>
@@ -322,7 +297,6 @@ export function LiveScoreDetailModal({
             )}
           </div>
 
-          {/* INFORMASI PERTANDINGAN */}
           <div>
             <h3 className="mb-2 text-sm font-semibold text-[#243B4D]">
               Informasi Pertandingan
@@ -345,7 +319,6 @@ export function LiveScoreDetailModal({
           </div>
         </div>
 
-        {/* FOOTER */}
         <div className="flex flex-col-reverse gap-2 border-t border-[#EDF0F2] p-4 sm:flex-row sm:justify-between">
           {canPublish ? (
             <button

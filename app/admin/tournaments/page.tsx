@@ -81,7 +81,8 @@ function getTournamentStatus(event: Tournament) {
 
   if (["dibatalkan", "cancelled"].includes(status)) return "dibatalkan";
   if (status === "selesai") return "selesai";
-  if (["berlangsung", "sedang_berlangsung"].includes(status)) return "berlangsung";
+  if (["berlangsung", "sedang_berlangsung"].includes(status))
+    return "berlangsung";
   if (!event.start_regist || !event.end_regist) return "akan_datang";
 
   const now = new Date();
@@ -126,7 +127,7 @@ export default function AdminTournamentsPage() {
   const [selectedTournament, setSelectedTournament] =
     useState<Tournament | null>(null);
   const [detailTournamentId, setDetailTournamentId] = useState<number | null>(
-    null
+    null,
   );
   const [editTournamentId, setEditTournamentId] = useState<number | null>(null);
   const [showCreateModal, setShowCreateModal] = useState(false);
@@ -152,7 +153,7 @@ export default function AdminTournamentsPage() {
       ]);
 
       const tournaments = getArray(
-        tournamentJson as ApiResponse<Omit<Tournament, "kelas">>
+        tournamentJson as ApiResponse<Omit<Tournament, "kelas">>,
       );
       const classes = getArray(classJson as ApiResponse<KelasTurnamen>);
 
@@ -167,14 +168,14 @@ export default function AdminTournamentsPage() {
 
             return Number(id) === Number(event.id);
           }),
-        }))
+        })),
       );
     } catch (err) {
       console.error(err);
       setError(
         err instanceof Error
           ? err.message
-          : "Terjadi kesalahan saat mengambil data."
+          : "Terjadi kesalahan saat mengambil data.",
       );
     } finally {
       setLoading(false);
@@ -243,13 +244,11 @@ export default function AdminTournamentsPage() {
     });
   }, [events, search, activeTab]);
 
-  const totalPages = Math.max(1,
-    Math.ceil(filteredEvents.length / PAGE_SIZE)
-  );
+  const totalPages = Math.max(1, Math.ceil(filteredEvents.length / PAGE_SIZE));
   const currentPage = Math.min(page, totalPages);
   const currentEvents = filteredEvents.slice(
     (currentPage - 1) * PAGE_SIZE,
-    currentPage * PAGE_SIZE
+    currentPage * PAGE_SIZE,
   );
 
   const handleExport = () => {
@@ -284,12 +283,14 @@ export default function AdminTournamentsPage() {
         kelas?.harga ?? "-",
         kelas?.kapasitas ?? "-",
         statusLabels[getTournamentStatus(event)] || "-",
-      ])
+      ]),
     );
 
     const csv = [headers, ...rows]
       .map((row) =>
-        row.map((value) => `"${String(value ?? "").replace(/"/g, '""')}"`).join(",")
+        row
+          .map((value) => `"${String(value ?? "").replace(/"/g, '""')}"`)
+          .join(","),
       )
       .join("\n");
 
@@ -387,7 +388,7 @@ export default function AdminTournamentsPage() {
           ...new Set(
             event.kelas
               .map((item) => item.kategori_usia?.trim())
-              .filter(Boolean)
+              .filter(Boolean),
           ),
         ];
 
@@ -395,19 +396,12 @@ export default function AdminTournamentsPage() {
           <div>
             <div className="flex flex-wrap gap-1.5">
               {categories.map((category) => (
-                <span
-                  key={category}
-                  className="rounded-md bg-[#EEF4EE] px-2.5 py-1 text-[10px] font-semibold text-[#55765A]"
-                >
+                <span key={category} className="rounded-md bg-[#EEF4EE] px-2.5 py-1 text-[10px] font-semibold text-[#55765A]" >
                   {category}
                 </span>
               ))}
             </div>
-            <button
-              type="button"
-              onClick={() => setSelectedTournament(event)}
-              className="mt-2 text-[10px] font-semibold text-[#894949] hover:text-[#8E0505]"
-            >
+            <button type="button" onClick={() => setSelectedTournament(event)} className="mt-2 text-[10px] font-semibold text-[#894949] hover:text-[#8E0505]">
               Lihat Detail Sektor →
             </button>
           </div>
@@ -424,8 +418,7 @@ export default function AdminTournamentsPage() {
         const status = getTournamentStatus(event);
 
         return (
-          <span
-            className={`inline-block whitespace-nowrap rounded-full px-3 py-1.5 text-[10px] font-medium ${
+          <span className={`inline-block whitespace-nowrap rounded-full px-3 py-1.5 text-[10px] font-medium ${
               statusStyles[status] || "bg-[#F1EAEA] text-[#773636]"
             }`}
           >
@@ -440,28 +433,13 @@ export default function AdminTournamentsPage() {
       className: "min-w-[120px] text-center",
       render: (event) => (
         <div className="flex items-center justify-center gap-3">
-          <button
-            type="button"
-            title="Detail turnamen"
-            onClick={() => setDetailTournamentId(event.id)}
-            className="text-[#65766B] hover:text-[#24394B]"
-          >
+          <button type="button" title="Detail turnamen" onClick={() => setDetailTournamentId(event.id)} className="text-[#65766B] hover:text-[#24394B]">
             <FiEye size={16} />
           </button>
-          <button
-            type="button"
-            title="Edit turnamen"
-            onClick={() => setEditTournamentId(event.id)}
-            className="text-[#65766B] hover:text-[#894949]"
-          >
+          <button type="button" title="Edit turnamen" onClick={() => setEditTournamentId(event.id)} className="text-[#65766B] hover:text-[#894949]">
             <FiEdit2 size={15} />
           </button>
-          <button
-            type="button"
-            title="Hapus turnamen"
-            onClick={() => handleDelete(event.id)}
-            className="text-[#BF6666] hover:text-[#8E0505]"
-          >
+          <button type="button" title="Hapus turnamen" onClick={() => handleDelete(event.id)} className="text-[#BF6666] hover:text-[#8E0505]">
             <FiTrash2 size={15} />
           </button>
         </div>
@@ -481,8 +459,7 @@ export default function AdminTournamentsPage() {
                 Kelola Turnamen
               </h1>
               <p className="mt-2 max-w-xl text-sm leading-relaxed text-[#52677A]">
-                Buat turnamen baru, atur kelas pertandingan, dan perbarui
-                informasi turnamen.
+                Buat turnamen baru, atur kelas pertandingan, dan perbarui informasi turnamen.
               </p>
             </div>
 
@@ -496,10 +473,7 @@ export default function AdminTournamentsPage() {
 
           <section className="mb-6 grid grid-cols-2 gap-3 sm:gap-4 2xl:grid-cols-4">
             {statistics.map((item) => (
-              <div
-                key={item.title}
-                className={`${item.color} relative flex min-h-[125px] min-w-0 flex-col rounded-2xl px-3 py-3 sm:min-h-[135px] sm:px-4 sm:py-4`}
-              >
+              <div key={item.title} className={`${item.color} relative flex min-h-[125px] min-w-0 flex-col rounded-2xl px-3 py-3 sm:min-h-[135px] sm:px-4 sm:py-4`}>
                 <div className="absolute right-3 top-3 flex h-[38px] w-[38px] items-center justify-center rounded-lg bg-white">
                   <item.icon size={19} className={item.iconColor} />
                 </div>
@@ -520,66 +494,55 @@ export default function AdminTournamentsPage() {
           </section>
 
           <section className="min-w-0 rounded-[20px] border border-[#E8ECEF] bg-white p-3 shadow-sm sm:rounded-[24px] sm:p-6 lg:p-8">
-            
+            <div className="mb-6 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+              <div className="shrink-0">
+                <h2 className="text-[22px] font-bold text-[#24394B]">
+                  Turnamen Terbaru
+                </h2>
+                <p className="mt-1 text-[14px] text-[#87939D]">
+                  Daftar turnamen yang terakhir ditambahkan
+                </p>
+              </div>
 
-              <div className="mb-6 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-  {/* JUDUL */}
-  <div className="shrink-0">
-    <h2 className="text-[22px] font-bold text-[#24394B]">
-      Turnamen Terbaru
-    </h2>
-    <p className="mt-1 text-[14px] text-[#87939D]">
-      Daftar turnamen yang terakhir ditambahkan
-    </p>
-  </div>
+              <div className="grid min-w-0 grid-cols-[minmax(0,1fr)_44px] gap-2 sm:grid-cols-[minmax(0,1fr)_190px_40px] lg:flex lg:flex-1 lg:justify-end">
+                <div className="col-span-2 flex h-11 min-w-0 items-center gap-3 rounded-xl border border-[#E0E5E9] bg-white px-3 sm:col-span-1 sm:px-4 lg:w-[240px] lg:flex-none">
+                  <FiSearch size={17} className="shrink-0 text-[#687B89]" />
+                  <input type="text" value={search}
+                    onChange={(e) => {
+                      setSearch(e.target.value);
+                      setPage(1);
+                    }}
+                    placeholder="Cari nama atau venue"
+                    className="w-full min-w-0 bg-transparent text-xs text-[#24394B] outline-none placeholder:text-[#9AA5AE]"
+                  />
+                </div>
 
-  {/* SEARCH, DROPDOWN, DAN BUTTON */}
-  <div className="grid min-w-0 grid-cols-[minmax(0,1fr)_44px] gap-2 sm:grid-cols-[minmax(0,1fr)_190px_40px] lg:flex lg:flex-1 lg:justify-end">
-    {/* SEARCH */}
-    <div className="col-span-2 flex h-11 min-w-0 items-center gap-3 rounded-xl border border-[#E0E5E9] bg-white px-3 sm:col-span-1 sm:px-4 lg:w-[240px] lg:flex-none">
-      <FiSearch size={17} className="shrink-0 text-[#687B89]" />
-      <input
-        type="text"
-        value={search}
-        onChange={(e) => {
-          setSearch(e.target.value);
-          setPage(1);
-        }}
-        placeholder="Cari nama atau venue"
-        className="w-full min-w-0 bg-transparent text-xs text-[#24394B] outline-none placeholder:text-[#9AA5AE]"
-      />
-    </div>
+                <select value={activeTab}
+                  onChange={(e) => {
+                    setActiveTab(e.target.value);
+                    setPage(1);
+                  }}
+                  className="h-11 w-full min-w-0 cursor-pointer rounded-xl border border-[#E0E5E9] bg-white px-3 text-xs text-[#52677A] outline-none focus:border-[#9A5555] lg:w-[190px] lg:flex-none"
+                >
+                  <option value="semua">Semua Status</option>
+                  <option value="dibuka">Pendaftaran Dibuka</option>
+                  <option value="ditutup">Pendaftaran Ditutup</option>
+                  <option value="akan_datang">Akan Datang</option>
+                  <option value="berlangsung">Berlangsung</option>
+                  <option value="selesai">Selesai</option>
+                  <option value="dibatalkan">Dibatalkan</option>
+                </select>
 
-    {/* DROPDOWN */}
-    <select
-      value={activeTab}
-      onChange={(e) => {
-        setActiveTab(e.target.value);
-        setPage(1);
-      }}
-      className="h-11 w-full min-w-0 cursor-pointer rounded-xl border border-[#E0E5E9] bg-white px-3 text-xs text-[#52677A] outline-none focus:border-[#9A5555] lg:w-[190px] lg:flex-none"
-    >
-      <option value="semua">Semua Status</option>
-      <option value="dibuka">Pendaftaran Dibuka</option>
-      <option value="ditutup">Pendaftaran Ditutup</option>
-      <option value="akan_datang">Akan Datang</option>
-      <option value="berlangsung">Berlangsung</option>
-      <option value="selesai">Selesai</option>
-      <option value="dibatalkan">Dibatalkan</option>
-    </select>
-
-    {/* BUTTON TAMBAH */}
-    <button
-      type="button"
-      onClick={() => setShowCreateModal(true)}
-      title="Buat Turnamen"
-      aria-label="Buat Turnamen"
-      className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#8E0505] text-white transition hover:bg-[#773636] lg:h-11 lg:w-11 lg:flex-none"
-    >
-      <FiPlus size={20} />
-    </button>
-  </div>
-</div>
+                <button type="button"
+                  onClick={() => setShowCreateModal(true)}
+                  title="Buat Turnamen"
+                  aria-label="Buat Turnamen"
+                  className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#8E0505] text-white transition hover:bg-[#773636] lg:h-11 lg:w-11 lg:flex-none"
+                >
+                  <FiPlus size={20} />
+                </button>
+              </div>
+            </div>
 
             <Table
               columns={columns}
@@ -593,8 +556,9 @@ export default function AdminTournamentsPage() {
             {!loading && !error && filteredEvents.length > 0 && (
               <div className="mt-5 flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
                 <p className="text-[12px] text-[#8A958C]">
-                  Menampilkan {currentEvents.length} dari {filteredEvents.length}{" "}
-                  hasil pencarian. Maksimal {PAGE_SIZE} turnamen terbaru.
+                  Menampilkan {currentEvents.length} dari{" "}
+                  {filteredEvents.length} hasil pencarian. Maksimal {PAGE_SIZE}{" "}
+                  turnamen terbaru.
                 </p>
 
                 <div className="flex items-center justify-end gap-2">
@@ -607,8 +571,7 @@ export default function AdminTournamentsPage() {
 
                   {Array.from({ length: totalPages }, (_, i) => i + 1).map(
                     (number) => (
-                      <button key={number} type="button"
-                        onClick={() => setPage(number)}
+                      <button key={number} type="button" onClick={() => setPage(number)}
                         className={`h-9 min-w-9 rounded-lg px-2 text-[12px] ${
                           currentPage === number
                             ? "bg-[#8E0505] text-white"
@@ -617,7 +580,7 @@ export default function AdminTournamentsPage() {
                       >
                         {number}
                       </button>
-                    )
+                    ),
                   )}
 
                   <button type="button" disabled={currentPage === totalPages}

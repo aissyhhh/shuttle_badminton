@@ -211,14 +211,7 @@ function PlayerPhoto({
 }) {
   return (
     <div className="relative h-16 w-16 overflow-hidden rounded-full border-2 border-white bg-[#EDF1F4] shadow-sm sm:h-24 sm:w-24 md:h-28 md:w-28">
-      <Image
-        src={player.image}
-        alt={player.name}
-        fill
-        unoptimized
-        sizes="(max-width: 640px) 64px, 112px"
-        className="object-cover"
-      />
+      <Image src={player.image} alt={player.name} fill unoptimized sizes="(max-width: 640px) 64px, 112px" className="object-cover"/>
     </div>
   );
 }
@@ -241,9 +234,7 @@ function StatusBadge({
   };
 
   return (
-    <span
-      className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-[9px] font-bold ${styles[status]}`}
-    >
+    <span className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-[9px] font-bold ${styles[status]}`}>
       {status === "berlangsung" && (
         <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-red-600" />
       )}
@@ -404,7 +395,6 @@ export function TournamentLiveScore({
 
   return (
     <section className="w-full min-w-0 bg-white">
-      {/* HEADER */}
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#D9DEE3] pb-3">
         <div>
           <h2 className="text-sm font-bold text-[#914747] sm:text-base">
@@ -414,17 +404,12 @@ export function TournamentLiveScore({
             Skor pertandingan yang telah dipublikasikan
           </p>
         </div>
-
       </div>
 
-      {/* LIVE MATCHES */}
       {liveMatches.length > 0 ? (
         <div className="mt-5 space-y-5">
           {liveMatches.map((match) => (
-            <div
-              key={match.id}
-              className="overflow-hidden rounded-xl border border-[#E8EBEF] bg-white shadow-[0_2px_10px_rgba(0,0,0,0.08)]"
-            >
+            <div key={match.id} className="overflow-hidden rounded-xl border border-[#E8EBEF] bg-white shadow-[0_2px_10px_rgba(0,0,0,0.08)]">
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#EDF0F2] px-4 py-3 sm:px-5">
                 <div>
                   <p className="text-xs font-bold text-[#243B4D]">
@@ -441,7 +426,6 @@ export function TournamentLiveScore({
                 </span>
               </div>
 
-              {/* PLAYERS AND CURRENT SCORE */}
               <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 px-3 py-7 sm:gap-5 sm:px-6 sm:py-9">
                 <div className="flex min-w-0 flex-col items-center text-center">
                   <PlayerPhoto player={match.player1} />
@@ -486,10 +470,8 @@ export function TournamentLiveScore({
                 </div>
               </div>
 
-              {/* GAME SCORES */}
               <GameScoreTable match={match} />
 
-              {/* MATCH INFO */}
               <MatchInfo match={match} />
             </div>
           ))}
@@ -505,7 +487,6 @@ export function TournamentLiveScore({
         </div>
       )}
 
-      {/* OTHER MATCHES */}
       {otherMatches.length > 0 && (
         <div className="mt-9">
           <div className="flex items-center justify-between border-b border-[#D9DEE3] pb-3">
@@ -537,16 +518,8 @@ export function TournamentLiveScore({
                 </div>
 
                 <div className="mt-4 space-y-3">
-                  <OtherPlayerRow
-                    player={match.player1}
-                    games={match.games}
-                    side={1}
-                  />
-                  <OtherPlayerRow
-                    player={match.player2}
-                    games={match.games}
-                    side={2}
-                  />
+                  <OtherPlayerRow player={match.player1} games={match.games} side={1}/>
+                  <OtherPlayerRow player={match.player2} games={match.games} side={2}/>
                 </div>
 
                 <MatchInfo match={match} compact />

@@ -10,7 +10,6 @@ import { Pagination } from "./Pagination";
 
 const PAGE_SIZE = 5;
 
-// Mengubah ISO date menjadi YYYY-MM-DD berdasarkan waktu WIB
 function getWIBDate(dateString: string): string {
   if (!dateString) return "";
 
@@ -43,7 +42,6 @@ export function Tournament() {
     queryFn: getTournaments,
   });
 
-  // Daftar kategori usia dari data backend
   const ageCategories = useMemo(() => {
     return Array.from(
       new Set(
@@ -56,7 +54,6 @@ export function Tournament() {
     ).sort();
   }, [tournaments]);
 
-  // Filter turnamen
   const filteredTournaments = useMemo(() => {
     return tournaments.filter((tournament) => {
       const matchSearch = (tournament.nama ?? "")
@@ -66,7 +63,6 @@ export function Tournament() {
       const matchStatus =
         status === "all" || tournament.status === status;
 
-      // Kategori berdasarkan sektor atau kategori usia
       const matchCategory =
         category === "all" ||
         tournament.kelas_turnamen?.some((kelas) => {
@@ -96,11 +92,9 @@ export function Tournament() {
           );
         });
 
-      // Tanggal pelaksanaan dalam WIB
       const tanggalMulai = getWIBDate(tournament.tanggal_mulai);
       const tanggalBerakhir = getWIBDate(tournament.tanggal_berakhir);
 
-      // Turnamen harus beririsan dengan rentang tanggal yang dipilih
       const matchFromDate =
         !fromDate || tanggalBerakhir >= fromDate;
 
@@ -124,7 +118,6 @@ export function Tournament() {
     toDate,
   ]);
 
-  // Pagination
   const totalPages = Math.max(
     1,
     Math.ceil(filteredTournaments.length / PAGE_SIZE)
@@ -138,7 +131,6 @@ export function Tournament() {
     startIndex + PAGE_SIZE
   );
 
-  // Reset halaman ketika filter berubah
   const handleSearch = (value: string) => {
     setSearch(value);
     setPage(1);
@@ -193,10 +185,7 @@ export function Tournament() {
               </div>
             ) : currentTournaments.length > 0 ? (
               currentTournaments.map((tournament) => (
-                <TournamentCard
-                  key={tournament.id}
-                  tournament={tournament}
-                />
+                <TournamentCard key={tournament.id} tournament={tournament} />
               ))
             ) : (
               <div className="flex min-h-50 items-center justify-center rounded-lg bg-white shadow">

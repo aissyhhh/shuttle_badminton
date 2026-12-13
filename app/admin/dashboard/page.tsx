@@ -214,10 +214,7 @@ export default function AdminDashboardPage() {
       className: "min-w-[230px] max-w-[230px]",
       render: (event) => (
         <div className="max-w-[210px]">
-          <p
-            className="truncate font-semibold text-[#24394B]"
-            title={event.nama}
-          >
+          <p className="truncate font-semibold text-[#24394B]" title={event.nama}>
             {event.nama}
           </p>
           <p className="mt-1 text-[10px] text-[#8A958C]">ID #{event.id}</p>
@@ -245,16 +242,10 @@ export default function AdminDashboardPage() {
       className: "min-w-[190px] max-w-[190px]",
       render: (event) => (
         <div className="max-w-[170px]">
-          <p
-            className="truncate font-medium text-[#344B3D]"
-            title={event.venue}
-          >
+          <p className="truncate font-medium text-[#344B3D]" title={event.venue}>
             {event.venue || "-"}
           </p>
-          <p
-            className="mt-1 truncate text-[10px] text-[#8A958C]"
-            title={event.alamat}
-          >
+          <p className="mt-1 truncate text-[10px] text-[#8A958C]" title={event.alamat}>
             {event.alamat || "-"}
           </p>
         </div>
@@ -279,19 +270,14 @@ export default function AdminDashboardPage() {
               <>
                 <div className="flex flex-wrap gap-1.5">
                   {categories.map((category) => (
-                    <span
-                      key={category}
-                      className="rounded-md bg-[#EEF4EE] px-2.5 py-1 text-[10px] font-semibold text-[#55765A]"
-                    >
+                    <span key={category} className="rounded-md bg-[#EEF4EE] px-2.5 py-1 text-[10px] font-semibold text-[#55765A]">
                       {category}
                     </span>
                   ))}
                 </div>
 
-                <button
-                  type="button"
+                <button type="button" className="mt-2 text-[10px] font-semibold text-[#894949] hover:text-[#8E0505]"
                   onClick={() => setSelectedTournament(event)}
-                  className="mt-2 text-[10px] font-semibold text-[#894949] hover:text-[#8E0505]"
                 >
                   Lihat Detail Sektor →
                 </button>
@@ -311,8 +297,7 @@ export default function AdminDashboardPage() {
         const status = event.status?.toLowerCase();
 
         return (
-          <span
-            className={`inline-block whitespace-nowrap rounded-full px-3 py-1.5 text-[10px] font-medium ${
+          <span className={`inline-block whitespace-nowrap rounded-full px-3 py-1.5 text-[10px] font-medium ${
               statusStyles[status] || "bg-[#F1EAEA] text-[#773636]"
             }`}
           >
@@ -340,38 +325,28 @@ export default function AdminDashboardPage() {
 
           <StatCard items={stats} />
 
-          {/* TURNAMEN TERBARU */}
           <section className="mt-8 rounded-[22px] border border-[#E6EAEE] bg-white p-4 shadow-sm sm:p-5">
             <div className="mb-5 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
               <div>
                 <h2 className="font-bold text-[#243B4D]">Turnamen Terbaru</h2>
-                <p className="mt-1 text-xs text-[#8996A3]">
-                  Daftar turnamen yang terakhir ditambahkan
-                </p>
+                <p className="mt-1 text-xs text-[#8996A3]">Daftar turnamen yang terakhir ditambahkan</p>
               </div>
 
               <div className="grid w-full min-w-0 grid-cols-1 gap-3 sm:grid-cols-[minmax(0,1fr)_180px] lg:w-auto lg:min-w-[420px]">
                 <div className="flex h-10 min-w-0 items-center gap-2 rounded-lg border border-[#DCE2E8] px-3 focus-within:border-[#914747]">
                   <FiSearch size={15} className="shrink-0 text-[#52677A]" />
-                  <input
-                    value={search}
-                    onChange={(e) => setSearch(e.target.value)}
-                    placeholder="Cari nama atau venue"
-                    className="w-full min-w-0 bg-transparent text-xs text-[#24394B] outline-none"
+                  <input value={search} className="w-full min-w-0 bg-transparent text-xs text-[#24394B] outline-none"
+                    onChange={(e) => setSearch(e.target.value)} placeholder="Cari nama atau venue"
                   />
                 </div>
 
-                <select
-                  value={statusFilter}
+                <select value={statusFilter} className="h-10 w-full rounded-lg border border-[#DCE2E8] bg-white px-3 text-xs text-[#24394B] outline-none focus:border-[#914747]"
                   onChange={(e) => setStatusFilter(e.target.value)}
-                  className="h-10 w-full rounded-lg border border-[#DCE2E8] bg-white px-3 text-xs text-[#24394B] outline-none focus:border-[#914747]"
                 >
                   <option value="semua">Semua Status</option>
                   <option value="akan_datang">Akan Datang</option>
                   <option value="pendaftaran">Pendaftaran Dibuka</option>
-                  <option value="pendaftaran_ditutup">
-                    Pendaftaran Ditutup
-                  </option>
+                  <option value="pendaftaran_ditutup">Pendaftaran Ditutup</option>
                   <option value="berlangsung">Berlangsung</option>
                   <option value="selesai">Selesai</option>
                   <option value="dibatalkan">Dibatalkan</option>
@@ -390,13 +365,11 @@ export default function AdminDashboardPage() {
 
             {!loading && (
               <p className="mt-3 text-[11px] text-[#8A958C]">
-                Menampilkan {recentTournaments.length} hasil. Maksimal 5
-                turnamen terbaru.
+                Menampilkan {recentTournaments.length} hasil. Maksimal 5 turnamen terbaru.
               </p>
             )}
           </section>
 
-          {/* AKSES CEPAT */}
           <section className="mt-6 grid grid-cols-1 gap-4 lg:grid-cols-2">
             <div className="rounded-2xl border border-[#E8EBEF] bg-white p-5">
               <div className="flex items-center gap-3">
@@ -404,12 +377,8 @@ export default function AdminDashboardPage() {
                   <FiClipboard size={21} />
                 </div>
                 <div>
-                  <h3 className="text-sm font-bold text-[#243B4D]">
-                    Pendaftaran
-                  </h3>
-                  <p className="mt-1 text-xs text-[#8996A3]">
-                    Total seluruh pendaftaran
-                  </p>
+                  <h3 className="text-sm font-bold text-[#243B4D]">Pendaftaran</h3>
+                  <p className="mt-1 text-xs text-[#8996A3]">Total seluruh pendaftaran</p>
                 </div>
               </div>
 
@@ -417,15 +386,13 @@ export default function AdminDashboardPage() {
                 {loading ? "..." : registrationCount}
               </p>
 
-              <a
-                href="/admin/registrations"
+              <a href="/admin/registrations"
                 className="mt-4 inline-flex items-center gap-2 text-xs font-semibold text-[#914747] hover:underline"
               >
                 Kelola Pendaftaran <FiArrowUpRight size={14} />
               </a>
             </div>
 
-            {/* TURNAMEN AKTIF */}
             <div className="rounded-2xl border border-[#E8EBEF] bg-white p-5">
               <div className="flex items-center gap-3">
                 <div className="rounded-xl bg-[#E3F3FC] p-3 text-[#243B4D]">
@@ -433,9 +400,7 @@ export default function AdminDashboardPage() {
                 </div>
 
                 <div>
-                  <h3 className="text-sm font-bold text-[#243B4D]">
-                    Turnamen Berlangsung
-                  </h3>
+                  <h3 className="text-sm font-bold text-[#243B4D]">Turnamen Berlangsung</h3>
                   <p className="mt-1 text-xs text-[#8996A3]">
                     Turnamen yang sedang berlangsung
                   </p>
@@ -446,10 +411,7 @@ export default function AdminDashboardPage() {
                 {loading ? "..." : activeTournamentCount}
               </p>
 
-              <a
-                href="/admin/tournaments"
-                className="mt-4 inline-flex items-center gap-2 text-xs font-semibold text-[#914747] hover:underline"
-              >
+              <a href="/admin/tournaments" className="mt-4 inline-flex items-center gap-2 text-xs font-semibold text-[#914747] hover:underline">
                 Kelola Turnamen <FiArrowUpRight size={14} />
               </a>
             </div>

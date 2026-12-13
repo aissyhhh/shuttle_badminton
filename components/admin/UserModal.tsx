@@ -1,4 +1,3 @@
-
 "use client";
 
 import { FiX, FiUsers, FiMail, FiLock } from "react-icons/fi";
@@ -47,38 +46,27 @@ export function UserModal({
             </p>
           </div>
 
-          <button
-            onClick={onClose}
-            className="rounded-lg p-2 text-gray-400 hover:bg-gray-100"
-          >
+          <button onClick={onClose} className="rounded-lg p-2 text-gray-400 hover:bg-gray-100">
             <FiX size={20} />
           </button>
         </div>
 
         <form onSubmit={onSubmit} className="space-y-4 p-6">
           <Field label="Nama Lengkap" icon={<FiUsers />}>
-            <input
-              value={form.name}
-              onChange={(e) => update("name", e.target.value)}
-              placeholder="Masukkan nama lengkap"
-              className="user-input"
+            <input value={form.name} onChange={(e) => update("name", e.target.value)}
+              placeholder="Masukkan nama lengkap" className="user-input"
             />
           </Field>
 
           <Field label="Email" icon={<FiMail />}>
-            <input
-              type="email"
-              value={form.email}
+            <input type="email" value={form.email}
               onChange={(e) => update("email", e.target.value)}
-              placeholder="nama@email.com"
-              className="user-input"
+              placeholder="nama@email.com" className="user-input"
             />
           </Field>
 
           <Field label="Password" icon={<FiLock />}>
-            <input
-              type="password"
-              value={form.password}
+            <input type="password" value={form.password}
               onChange={(e) => update("password", e.target.value)}
               placeholder={
                 mode === "add"
@@ -95,11 +83,7 @@ export function UserModal({
               <label className="mb-2 block text-sm font-semibold text-gray-600">
                 Role
               </label>
-              <select
-                value={form.role}
-                onChange={(e) => update("role", e.target.value)}
-                className="user-input"
-              >
+              <select value={form.role} onChange={(e) => update("role", e.target.value)} className="user-input">
                 <option value="admin">Admin</option>
                 <option value="wasit">Wasit</option>
               </select>
@@ -109,11 +93,7 @@ export function UserModal({
               <label className="mb-2 block text-sm font-semibold text-gray-600">
                 Status
               </label>
-              <select
-                value={form.status_akun}
-                onChange={(e) => update("status_akun", e.target.value)}
-                className="user-input"
-              >
+              <select value={form.status_akun} onChange={(e) => update("status_akun", e.target.value)} className="user-input">
                 <option value="aktif">Aktif</option>
                 <option value="nonaktif">Nonaktif</option>
               </select>
@@ -127,19 +107,11 @@ export function UserModal({
           )}
 
           <div className="flex justify-end gap-3 pt-3">
-            <button
-              type="button"
-              onClick={onClose}
-              className="rounded-lg border px-4 py-2.5 text-sm font-semibold text-gray-600 hover:bg-gray-50"
-            >
+            <button type="button" onClick={onClose} className="rounded-lg border px-4 py-2.5 text-sm font-semibold text-gray-600 hover:bg-gray-50">
               Batal
             </button>
 
-            <button
-              type="submit"
-              disabled={saving}
-              className="rounded-lg bg-[#8E0505] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#710404] disabled:opacity-60"
-            >
+            <button type="submit" disabled={saving} className="rounded-lg bg-[#8E0505] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#710404] disabled:opacity-60">
               {saving
                 ? "Menyimpan..."
                 : mode === "add"

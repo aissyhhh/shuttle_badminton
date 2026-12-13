@@ -1,4 +1,3 @@
-
 const API_URL = (
   process.env.NEXT_PUBLIC_API_URL || "http://localhost:1337"
 ).replace(/\/$/, "");
@@ -41,7 +40,6 @@ export type TurnamenApi = {
   kelas_turnamen: KelasTurnamenApi[];
 };
 
-// Mengubah alamat gambar menjadi URL yang bisa diakses
 export function getTournamentImageUrl(
   gambar?: string | null
 ): string | null {
@@ -54,7 +52,6 @@ export function getTournamentImageUrl(
   return `${API_URL}/${gambar.replace(/^\/+/, "")}`;
 }
 
-// Mengambil semua data turnamen
 export async function getTournaments(): Promise<TurnamenApi[]> {
   const response = await fetch(`${API_URL}/turnamen`, {
     cache: "no-store",
@@ -73,7 +70,6 @@ export async function getTournaments(): Promise<TurnamenApi[]> {
   return data as TurnamenApi[];
 }
 
-// Mengambil satu turnamen berdasarkan slug
 export async function getTournamentBySlug(
   slug: string
 ): Promise<TurnamenApi> {

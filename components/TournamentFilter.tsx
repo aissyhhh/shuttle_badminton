@@ -1,4 +1,3 @@
-
 "use client";
 
 import { SearchInput } from "./SearchInput";
@@ -49,7 +48,6 @@ export function TournamentFilter({
         />
       </div>
 
-      {/* DATE */}
       <h3 className="mt-6 text-xs font-bold text-[#263D50]">
         DATE
       </h3>
@@ -60,40 +58,23 @@ export function TournamentFilter({
             From
           </p>
 
-          <input
-            type="date"
-            value={fromDate}
-            onChange={(e) => onFromDateChange(e.target.value)}
-            max={toDate || undefined}
+          <input type="date" value={fromDate} onChange={(e) => onFromDateChange(e.target.value)} max={toDate || undefined}
             className="h-10 w-full cursor-pointer rounded-md border border-[#C8D0D6] bg-[#F8F8F8] px-3 text-xs text-[#263D50] outline-none focus:border-[#C06D6D]"
           />
         </div>
 
         <div>
-          <p className="mb-1 text-[10px] text-[#8795A1]">
-            To
-          </p>
-
-          <input
-            type="date"
-            value={toDate}
-            onChange={(e) => onToDateChange(e.target.value)}
-            min={fromDate || undefined}
-            className="h-10 w-full cursor-pointer rounded-md border border-[#C8D0D6] bg-[#F8F8F8] px-3 text-xs text-[#263D50] outline-none focus:border-[#C06D6D]"
+          <p className="mb-1 text-[10px] text-[#8795A1]">To</p>
+          <input type="date" value={toDate} onChange={(e) => onToDateChange(e.target.value)} min={fromDate || undefined} className="h-10 w-full cursor-pointer rounded-md border border-[#C8D0D6] bg-[#F8F8F8] px-3 text-xs text-[#263D50] outline-none focus:border-[#C06D6D]"
           />
         </div>
       </div>
 
-      {/* TOURNAMENT STATUS */}
       <h3 className="mt-6 text-xs font-bold text-[#263D50]">
         TOURNAMENT STATUS
       </h3>
 
-      <select
-        value={status}
-        onChange={(e) => onStatusChange(e.target.value)}
-        className="mt-2 h-10 w-full rounded-md border border-[#C8D0D6] bg-[#F8F8F8] px-3 text-xs text-[#263D50] outline-none focus:border-[#C06D6D]"
-      >
+      <select value={status} onChange={(e) => onStatusChange(e.target.value)} className="mt-2 h-10 w-full rounded-md border border-[#C8D0D6] bg-[#F8F8F8] px-3 text-xs text-[#263D50] outline-none focus:border-[#C06D6D]">
         {statusOptions.map((option) => (
           <option key={option.value} value={option.value}>
             {option.label}
@@ -101,16 +82,11 @@ export function TournamentFilter({
         ))}
       </select>
 
-      {/* AGE CATEGORY */}
       <h3 className="mt-6 text-xs font-bold text-[#263D50]">
         AGE CATEGORY
       </h3>
 
-      <select
-        value={category}
-        onChange={(e) => onCategoryChange(e.target.value)}
-        className="mt-2 h-10 w-full rounded-md border border-[#C8D0D6] bg-[#F8F8F8] px-3 text-xs text-[#263D50] outline-none focus:border-[#C06D6D]"
-      >
+      <select value={category} onChange={(e) => onCategoryChange(e.target.value)} className="mt-2 h-10 w-full rounded-md border border-[#C8D0D6] bg-[#F8F8F8] px-3 text-xs text-[#263D50] outline-none focus:border-[#C06D6D]">
         <option value="all">All</option>
 
         {ageCategories.map((age) => (

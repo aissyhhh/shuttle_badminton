@@ -237,7 +237,6 @@ export default function AdminPlayersPage() {
   "
       >
         <div className="mx-auto max-w-[1500px]">
-          {/* HEADER HALAMAN */}
           <header>
             <h1 className="text-[25px] font-bold tracking-tight text-[#243B4D] sm:text-[32px]">
               Kelola Pemain
@@ -248,9 +247,7 @@ export default function AdminPlayersPage() {
             </p>
           </header>
 
-          {/* STATISTIK */}
           <section className="mt-6 grid grid-cols-2 gap-3 sm:mt-8 sm:gap-4 xl:grid-cols-3">
-            {/* TOTAL PEMAIN */}
             <div className="rounded-2xl bg-[#E3F3FC] p-3.5 sm:rounded-[20px] sm:p-5">
               <div className="flex items-center justify-between gap-2">
                 <div className="min-w-0">
@@ -274,7 +271,6 @@ export default function AdminPlayersPage() {
               </p>
             </div>
 
-            {/* PEMAIN TUNGGAL */}
             <div className="rounded-2xl bg-[#FCE8ED] p-3.5 sm:rounded-[20px] sm:p-5">
               <div className="flex items-center justify-between gap-2">
                 <div className="min-w-0">
@@ -298,7 +294,6 @@ export default function AdminPlayersPage() {
               </p>
             </div>
 
-            {/* TIM GANDA */}
             <div className="col-span-2 rounded-2xl bg-[#E1F1E5] p-3.5 sm:col-span-1 sm:rounded-[20px] sm:p-5">
               <div className="flex items-center justify-between gap-2">
                 <div className="min-w-0">
@@ -321,11 +316,8 @@ export default function AdminPlayersPage() {
             </div>
           </section>
 
-          {/* DAFTAR PEMAIN */}
           <section className="mt-6 overflow-hidden rounded-[20px] border border-[#E8EBEF] bg-white p-4 shadow-sm sm:mt-8 sm:rounded-[24px] sm:p-6">
-            {/* JUDUL + SEARCH + FILTER */}
             <div className="mb-6 flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
-              {/* JUDUL */}
               <div className="min-w-0">
                 <h2 className="text-lg font-bold text-[#243B4D] sm:text-[20px]">
                   Daftar Pemain
@@ -336,28 +328,17 @@ export default function AdminPlayersPage() {
                 </p>
               </div>
 
-              {/* SEARCH DAN FILTER */}
               <div className="grid w-full grid-cols-1 gap-3 sm:grid-cols-[minmax(0,1fr)_190px] lg:w-auto lg:min-w-[430px]">
-                {/* SEARCH */}
                 <div className="relative min-w-0">
-                  <FiSearch
-                    className="absolute left-4 top-1/2 -translate-y-1/2 text-[#718394]"
-                    size={17}
-                  />
+                  <FiSearch className="absolute left-4 top-1/2 -translate-y-1/2 text-[#718394]" size={17}/>
 
-                  <input
-                    type="text"
-                    placeholder="Cari nama atau NIK"
-                    value={search}
+                  <input type="text" placeholder="Cari nama atau NIK" value={search}
                     onChange={(e) => setSearch(e.target.value)}
                     className="h-11 w-full rounded-xl border border-[#E1E6EA] bg-white pl-11 pr-4 text-sm text-[#354B5A] outline-none transition placeholder:text-[#A0ACB7] focus:border-[#243B4D]"
                   />
                 </div>
 
-                {/* FILTER SEKTOR */}
-                <select
-                  value={sectorFilter}
-                  onChange={(e) => setSectorFilter(e.target.value)}
+                <select value={sectorFilter} onChange={(e) => setSectorFilter(e.target.value)}
                   className="h-11 w-full min-w-0 cursor-pointer rounded-xl border border-[#E1E6EA] bg-white px-4 text-sm text-[#354B5A] outline-none transition focus:border-[#243B4D]"
                 >
                   <option value="Semua">Semua Sektor</option>
@@ -371,35 +352,24 @@ export default function AdminPlayersPage() {
               </div>
             </div>
 
-            {/* TABLE */}
             <div className="overflow-hidden rounded-[18px] border border-[#E8EBEF]">
               <div className="overflow-x-auto">
                 <table className="w-full min-w-[950px] border-collapse text-left">
-                  {/* TABLE HEADER */}
                   <thead className="bg-[#243B4D] text-[11px] font-semibold uppercase tracking-wide text-white">
                     <tr>
                       <th className="px-5 py-5">Pemain</th>
-
                       <th className="px-5 py-5">NIK</th>
-
                       <th className="px-5 py-5">Sektor</th>
-
                       <th className="px-5 py-5 text-center">Ranking</th>
-
                       <th className="px-5 py-5 text-center">Poin</th>
-
                       <th className="px-5 py-5 text-center">Aksi</th>
                     </tr>
                   </thead>
-
-                  {/* TABLE BODY */}
+ 
                   <tbody>
                     {loading ? (
                       <tr>
-                        <td
-                          colSpan={6}
-                          className="px-5 py-16 text-center text-sm text-[#9AA6B2]"
-                        >
+                        <td colSpan={6} className="px-5 py-16 text-center text-sm text-[#9AA6B2]" >
                           Memuat data pemain...
                         </td>
                       </tr>
@@ -407,15 +377,11 @@ export default function AdminPlayersPage() {
                       <tr>
                         <td colSpan={6} className="px-5 py-16 text-center">
                           <div className="flex flex-col items-center">
-                            <FiSearch
-                              size={25}
-                              className="mb-3 text-[#B5C0C9]"
-                            />
+                            <FiSearch size={25} className="mb-3 text-[#B5C0C9]"/>
 
                             <p className="text-sm font-semibold text-[#52677A]">
                               Tidak ada pemain ditemukan
                             </p>
-
                             <p className="mt-1 text-xs text-[#9AA6B2]">
                               Coba gunakan kata kunci atau filter sektor lain.
                             </p>
@@ -428,24 +394,14 @@ export default function AdminPlayersPage() {
                         const members = group.members;
 
                         return (
-                          <tr
-                            key={group.key}
-                            className="border-b border-[#EDF0F2] transition-colors last:border-b-0 hover:bg-[#FAFBFC]"
-                          >
-                            {/* PEMAIN */}
+                          <tr key={group.key} className="border-b border-[#EDF0F2] transition-colors last:border-b-0 hover:bg-[#FAFBFC]">
                             <td className="px-5 py-5">
                               <div className="flex flex-col gap-3">
                                 {members.map((member) => (
-                                  <div
-                                    key={member.id}
-                                    className="flex min-h-[48px] items-center gap-3"
-                                  >
-                                    <img
-                                      src={getPhotoUrl(member.gambar_diri)}
-                                      alt={member.nama}
+                                  <div key={member.id} className="flex min-h-[48px] items-center gap-3">
+                                    <img src={getPhotoUrl(member.gambar_diri)} alt={member.nama}
                                       onError={(e) => {
-                                        e.currentTarget.src =
-                                          "/default-avatar.png";
+                                        e.currentTarget.src = "/default-avatar.png";
                                       }}
                                       className="h-11 w-11 shrink-0 rounded-full border border-[#EDF0F2] bg-[#F1F4F6] object-cover"
                                     />
@@ -464,21 +420,16 @@ export default function AdminPlayersPage() {
                               </div>
                             </td>
 
-                            {/* NIK */}
                             <td className="px-5 py-5">
                               <div className="flex flex-col gap-3">
                                 {members.map((member) => (
-                                  <p
-                                    key={member.id}
-                                    className="flex min-h-[48px] items-center text-sm text-[#61768A]"
-                                  >
+                                  <p key={member.id} className="flex min-h-[48px] items-center text-sm text-[#61768A]">
                                     {member.nik || "-"}
                                   </p>
                                 ))}
                               </div>
                             </td>
 
-                            {/* SEKTOR */}
                             <td className="px-5 py-5 align-middle">
                               <span
                                 className={`inline-flex whitespace-nowrap rounded-md px-3 py-1.5 text-xs font-medium ${getSectorStyle(
@@ -489,7 +440,7 @@ export default function AdminPlayersPage() {
                               </span>
                             </td>
 
-                            {/* RANKING */}
+                            {/* rankimg */}
                             <td className="px-5 py-5 text-center align-middle">
                               <span className="inline-flex items-center justify-center gap-1.5 text-sm font-semibold text-[#243B4D]">
                                 <FiAward size={15} className="text-[#B28A46]" />
@@ -497,19 +448,15 @@ export default function AdminPlayersPage() {
                               </span>
                             </td>
 
-                            {/* POIN */}
+                            {/* poin pemainnay */}
                             <td className="px-5 py-5 text-center align-middle">
                               <span className="text-sm font-semibold text-[#61768A]">
                                 {(player.point ?? 0).toLocaleString("id-ID")}
                               </span>
                             </td>
 
-                            {/* AKSI */}
                             <td className="px-5 py-5 text-center align-middle">
-                              <button
-                                type="button"
-                                title="Detail pemain"
-                                onClick={() => setSelectedPlayer(player)}
+                              <button type="button" title="Detail pemain" onClick={() => setSelectedPlayer(player)}
                                 className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#E1E6EA] text-[#52687A] transition hover:border-[#914747] hover:bg-[#914747]/5 hover:text-[#914747]"
                               >
                                 <FiEye size={16} />
@@ -524,10 +471,9 @@ export default function AdminPlayersPage() {
               </div>
             </div>
 
-            {/* FOOTER + PAGINATION */}
+            {/* footer pagi */}
             {!loading && filteredPlayers.length > 0 && (
               <div className="mt-5 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-                {/* JUMLAH DATA */}
                 <p className="text-xs text-[#8A98A6]">
                   Menampilkan {(currentPage - 1) * PAGE_SIZE + 1}
                   {" - "}
@@ -538,12 +484,8 @@ export default function AdminPlayersPage() {
                   dari {filteredPlayers.length} data pemain
                 </p>
 
-                {/* PAGINATION */}
                 <div className="flex items-center justify-end gap-2">
-                  <button
-                    type="button"
-                    disabled={currentPage === 1}
-                    onClick={() => setPage((prev) => Math.max(1, prev - 1))}
+                  <button type="button" disabled={currentPage === 1} onClick={() => setPage((prev) => Math.max(1, prev - 1))}
                     className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#E1E6EA] text-[#52687A] transition hover:bg-[#F5F7F9] disabled:cursor-not-allowed disabled:opacity-40"
                   >
                     <FiChevronLeft size={16} />
@@ -567,9 +509,7 @@ export default function AdminPlayersPage() {
                     </button>
                   ))}
 
-                  <button
-                    type="button"
-                    disabled={currentPage >= totalPages}
+                  <button type="button" disabled={currentPage >= totalPages}
                     onClick={() =>
                       setPage((prev) => Math.min(totalPages, prev + 1))
                     }
@@ -584,7 +524,6 @@ export default function AdminPlayersPage() {
         </div>
       </main>
 
-      {/* DETAIL PEMAIN */}
       {selectedPlayer && (
         <PlayerDetailModal
           isOpen={Boolean(selectedPlayer)}

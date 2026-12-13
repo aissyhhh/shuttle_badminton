@@ -11,6 +11,7 @@ export interface Player {
   point: number;
   pendaftaran_id: number;
   urutan_pemain: number;
+  images?: string[];
 
   riwayat_turnamen?: {
     pendaftaran_id?: number;

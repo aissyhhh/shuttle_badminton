@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
@@ -11,13 +10,12 @@ interface TournamentHistoryProps {
   player: Player;
 }
 
-interface PesertaPertandingan {
-  id: number;
-  player_id: number;
-  pendaftaran_id: number;
+interface Participant {
+  id?: number;
+  player_id?: number | { id?: number };
 }
 
-interface Turnamen {
+interface Tournament {
   id: number;
   nama?: string;
   nama_turnamen?: string;
@@ -25,31 +23,31 @@ interface Turnamen {
   tanggal_berakhir?: string | null;
 }
 
-interface KelasTurnamen {
+interface TournamentClass {
   id: number;
-  turnamen_id?: number;
+  turnamen_id?: number | Tournament;
 }
 
 interface ApiMatch {
   id: number;
-  kelas_turnamen_id: number | KelasTurnamen;
-  turnamen?: Turnamen | null;
+  kelas_turnamen_id?: number | TournamentClass;
+  turnamen?: number | Tournament | null;
 
   peserta1_pendaftaran_id?: number | null;
   peserta2_pendaftaran_id?: number | null;
   pemenang_pendaftaran_id?: number | null;
 
-  peserta1?: PesertaPertandingan[];
-  peserta2?: PesertaPertandingan[];
+  peserta1?: Participant[];
+  peserta2?: Participant[];
 
-  babak: string;
+  babak?: string;
   tanggal_pertandingan?: string | null;
-  status_pertandingan: string;
+  status_pertandingan?: string;
   status_publikasi?: string;
 }
 
-interface ApiResponse {
-  data?: ApiMatch[];
+interface ApiResponse<T> {
+  data?: T[] | { data?: T[] };
   message?: string;
 }
 
@@ -61,8 +59,6 @@ interface HistoryItem {
   result: string;
   position: string;
   babak: string;
-  tournamentId: number;
-  kelasId: number;
 }
 
 const API_URL = (
@@ -72,56 +68,144 @@ const API_URL = (
 const HISTORY_PAGE_SIZE = 5;
 
 const ROUND_RANK: Record<string, number> = {
-  "round of 64": 1,
-  "round of 32": 2,
-  "round of 16": 3,
-  "quarter final": 4,
-  "quarterfinal": 4,
-  "semifinal": 5,
-  "semi final": 5,
-  "final": 6,
+  "round of 128": 1,
+  "round of 64": 2,
+  "round of 32": 3,
+  "round of 16": 4,
+  "quarter final": 5,
+  quarterfinal: 5,
+  semifinal: 6,
+  "semi final": 6,
+  final: 7,
 };
 
-function normalizeRound(value: string) {
-  return value.toLowerCase().trim().replace(/\s+/g, " ");
+function getArray<T>(response: ApiResponse<T> | null | undefined): T[] {
+  const data = response?.data;
+
+  if (Array.isArray(data)) return data;
+
+  if (data && typeof data === "object" && "data" in data) {
+    const nested = data.data;
+    return Array.isArray(nested) ? nested : [];
+  }
+
+  return [];
 }
 
-function getRoundRank(value: string) {
+function normalizeRound(value?: string) {
+  return (value || "").toLowerCase().trim().replace(/\s+/g, " ");
+}
+
+function getRoundRank(value?: string) {
   return ROUND_RANK[normalizeRound(value)] ?? 0;
 }
 
-function formatRound(value: string) {
+function formatRound(value?: string) {
   const round = normalizeRound(value);
 
   const labels: Record<string, string> = {
+    "round of 128": "Round of 128",
     "round of 64": "Round of 64",
     "round of 32": "Round of 32",
     "round of 16": "Round of 16",
     "quarter final": "Quarter Final",
-    "quarterfinal": "Quarter Final",
+    quarterfinal: "Quarter Final",
     semifinal: "Semi Final",
     "semi final": "Semi Final",
     final: "Final",
   };
 
-  return labels[round] || value;
+  return labels[round] || value || "-";
+}
+
+function getClassId(match: ApiMatch): number {
+  const kelas = match.kelas_turnamen_id;
+
+  if (typeof kelas === "object" && kelas !== null) {
+    return Number(kelas.id);
+  }
+
+  return Number(kelas);
+}
+
+function getTournamentId(match: ApiMatch): number {
+  const directTournament = match.turnamen;
+
+  if (typeof directTournament === "object" && directTournament) {
+    return Number(directTournament.id);
+  }
+
+  if (directTournament) {
+    return Number(directTournament);
+  }
+
+  const kelas = match.kelas_turnamen_id;
+
+  if (typeof kelas === "object" && kelas !== null) {
+    const tournament = kelas.turnamen_id;
+
+    if (typeof tournament === "object" && tournament) {
+      return Number(tournament.id);
+    }
+
+    return Number(tournament);
+  }
+
+  return 0;
+}
+
+function getTournament(
+  match: ApiMatch,
+  tournaments: Tournament[],
+  classes: TournamentClass[],
+): Tournament | undefined {
+  const direct = match.turnamen;
+
+  if (typeof direct === "object" && direct) {
+    return direct;
+  }
+
+  const tournamentId = getTournamentId(match);
+
+  const tournamentFromList = tournaments.find(
+    (item) => Number(item.id) === tournamentId,
+  );
+
+  if (tournamentFromList) return tournamentFromList;
+
+  const classId = getClassId(match);
+
+  const tournamentClass = classes.find((item) => Number(item.id) === classId);
+
+  const classTournament = tournamentClass?.turnamen_id;
+
+  if (typeof classTournament === "object" && classTournament) {
+    return classTournament;
+  }
+
+  return undefined;
 }
 
 function formatDate(
   start?: string | null,
   end?: string | null,
-  fallback?: string | null
+  fallback?: string | null,
 ) {
   const dateValue = start || fallback;
 
   if (!dateValue) return "-";
 
-  const format = (value: string) =>
-    new Date(value).toLocaleDateString("id-ID", {
+  const format = (value: string) => {
+    const date = new Date(value);
+
+    if (Number.isNaN(date.getTime())) return "-";
+
+    return date.toLocaleDateString("id-ID", {
       day: "numeric",
       month: "long",
       year: "numeric",
     });
+  };
 
   if (start && end && start !== end) {
     return `${format(start)} - ${format(end)}`;
@@ -130,41 +214,45 @@ function formatDate(
   return format(dateValue);
 }
 
-function getClassId(match: ApiMatch) {
-  return typeof match.kelas_turnamen_id === "object"
-    ? Number(match.kelas_turnamen_id?.id)
-    : Number(match.kelas_turnamen_id);
+function getParticipantIds(participants?: Participant[]) {
+  return (participants || [])
+    .map((participant) => {
+      const playerId = participant.player_id;
+
+      if (typeof playerId === "object" && playerId) {
+        return Number(playerId.id);
+      }
+
+      return Number(playerId);
+    })
+    .filter((id) => Number.isFinite(id) && id > 0);
 }
 
-function getTournamentName(match: ApiMatch) {
-  return (
-    match.turnamen?.nama ||
-    match.turnamen?.nama_turnamen ||
-    "Turnamen"
-  );
+function isPlayerInMatch(match: ApiMatch, playerId: number) {
+  return [
+    ...getParticipantIds(match.peserta1),
+    ...getParticipantIds(match.peserta2),
+  ].includes(playerId);
 }
 
-function getPlayerResult(
-  match: ApiMatch,
-  playerId: number
-): string {
-  if (match.status_pertandingan !== "selesai") {
+function isPublished(match: ApiMatch) {
+  const status = (match.status_publikasi || "").toLowerCase().trim();
+
+  return !["draft", "unpublished", "unpublish"].includes(status);
+}
+
+function getPlayerResult(match: ApiMatch, playerId: number): string {
+  if ((match.status_pertandingan || "").toLowerCase() !== "selesai") {
     return "-";
   }
 
-  const playerIsParticipant1 = (match.peserta1 || []).some(
-    (item) => Number(item.player_id) === playerId
-  );
+  const inParticipant1 = getParticipantIds(match.peserta1).includes(playerId);
 
-  const playerIsParticipant2 = (match.peserta2 || []).some(
-    (item) => Number(item.player_id) === playerId
-  );
+  const inParticipant2 = getParticipantIds(match.peserta2).includes(playerId);
 
-  if (!playerIsParticipant1 && !playerIsParticipant2) {
-    return "-";
-  }
+  if (!inParticipant1 && !inParticipant2) return "-";
 
-  const registrationId = playerIsParticipant1
+  const registrationId = inParticipant1
     ? Number(match.peserta1_pendaftaran_id)
     : Number(match.peserta2_pendaftaran_id);
 
@@ -175,51 +263,36 @@ function getPlayerResult(
     : "Kalah";
 }
 
-
 function getPlayerPosition(
   matches: ApiMatch[],
   playerId: number,
-  currentMatch: ApiMatch
+  currentMatch: ApiMatch,
+  tournaments: Tournament[],
+  classes: TournamentClass[],
 ) {
-  const tournamentId = Number(currentMatch.turnamen?.id);
-  const kelasId = getClassId(currentMatch);
+  const tournamentId = getTournamentId(currentMatch);
+  const classId = getClassId(currentMatch);
 
   const playerMatches = matches.filter((match) => {
-    const ikutBertanding = [
-      ...(match.peserta1 || []),
-      ...(match.peserta2 || []),
-    ].some(
-      (item) => Number(item.player_id) === playerId
-    );
-
     return (
-      ikutBertanding &&
-      Number(match.turnamen?.id) === tournamentId &&
-      getClassId(match) === kelasId
+      isPlayerInMatch(match, playerId) &&
+      getTournamentId(match) === tournamentId &&
+      getClassId(match) === classId
     );
   });
 
   if (playerMatches.length === 0) return "-";
 
-  const highestRound = playerMatches.reduce(
-    (highest, match) => {
-      return getRoundRank(match.babak) >
-        getRoundRank(highest)
-        ? match.babak
-        : highest;
-    },
-    ""
-  );
+  const highestRound = playerMatches.reduce((highest, match) => {
+    return getRoundRank(match.babak) > getRoundRank(highest)
+      ? match.babak || ""
+      : highest;
+  }, "");
 
-  return highestRound
-    ? formatRound(highestRound)
-    : "-";
+  return formatRound(highestRound);
 }
 
-
-export function TournamentHistory({
-  player,
-}: TournamentHistoryProps) {
+export function TournamentHistory({ player }: TournamentHistoryProps) {
   const [history, setHistory] = useState<HistoryItem[]>([]);
   const [search, setSearch] = useState("");
   const [year, setYear] = useState("semua");
@@ -235,82 +308,100 @@ export function TournamentHistory({
         setLoading(true);
         setError("");
 
-        const response = await fetch(`${API_URL}/pertandingan`, {
-          cache: "no-store",
-        });
+        const [matchResponse, tournamentResponse, classResponse] =
+          await Promise.all([
+            fetch(`${API_URL}/pertandingan`, {
+              cache: "no-store",
+            }),
+            fetch(`${API_URL}/turnamen`, {
+              cache: "no-store",
+            }),
+            fetch(`${API_URL}/kelas-turnamen`, {
+              cache: "no-store",
+            }),
+          ]);
 
-        const result: ApiResponse = await response.json();
-
-        if (!response.ok) {
-          throw new Error(
-            result.message || "Gagal mengambil data pertandingan"
-          );
+        if (!matchResponse.ok) {
+          throw new Error("Gagal mengambil data pertandingan");
         }
 
-        const matches = result.data || [];
+        const [matchResult, tournamentResult, classResult] = await Promise.all([
+          matchResponse.json(),
+          tournamentResponse.ok
+            ? tournamentResponse.json()
+            : Promise.resolve({ data: [] }),
+          classResponse.ok
+            ? classResponse.json()
+            : Promise.resolve({ data: [] }),
+        ]);
+
+        const matches = getArray<ApiMatch>(matchResult);
+        const tournaments = getArray<Tournament>(tournamentResult);
+        const classes = getArray<TournamentClass>(classResult);
+
         const playerId = Number(player.id);
 
         const playerMatches = matches.filter((match) => {
-          const peserta = [
-            ...(match.peserta1 || []),
-            ...(match.peserta2 || []),
-          ];
-
           return (
-            peserta.some(
-              (item) => Number(item.player_id) === playerId
-            ) &&
-            match.status_publikasi === "published" &&
-            Boolean(match.turnamen)
+            isPlayerInMatch(match, playerId) &&
+            isPublished(match) &&
+            Boolean(getTournament(match, tournaments, classes))
           );
         });
 
-        const mappedHistory: HistoryItem[] = playerMatches.map(
-          (match) => {
-            const tournamentDate = formatDate(
-              match.turnamen?.tanggal_mulai,
-              match.turnamen?.tanggal_berakhir,
-              match.tanggal_pertandingan
-            );
+        const mappedHistory: HistoryItem[] = playerMatches.map((match) => {
+          const tournament = getTournament(match, tournaments, classes);
 
-            const dateSource =
-              match.turnamen?.tanggal_mulai ||
-              match.tanggal_pertandingan;
+          const tournamentName =
+            tournament?.nama || tournament?.nama_turnamen || "Turnamen";
 
-            const yearValue = dateSource
-              ? new Date(dateSource).getFullYear()
-              : 0;
+          const date = formatDate(
+            tournament?.tanggal_mulai,
+            tournament?.tanggal_berakhir,
+            match.tanggal_pertandingan,
+          );
 
-            return {
-              id: match.id,
-              tournament: getTournamentName(match),
-              date: tournamentDate,
-              year: yearValue,
-              result: getPlayerResult(match, playerId),
-              position: getPlayerPosition(
-                playerMatches,
-                playerId,
-                match
-              ),
-              babak: match.babak,
-              tournamentId: Number(match.turnamen?.id),
-              kelasId: getClassId(match),
-            };
-          }
+          const dateSource =
+            tournament?.tanggal_mulai || match.tanggal_pertandingan;
+
+          const parsedDate = dateSource ? new Date(dateSource) : null;
+
+          return {
+            id: match.id,
+            tournament: tournamentName,
+            date,
+            year:
+              parsedDate && !Number.isNaN(parsedDate.getTime())
+                ? parsedDate.getFullYear()
+                : 0,
+            result: getPlayerResult(match, playerId),
+            position: getPlayerPosition(
+              playerMatches,
+              playerId,
+              match,
+              tournaments,
+              classes,
+            ),
+            babak: match.babak || "-",
+          };
+        });
+
+        // Hilangkan duplikat pertandingan.
+        const uniqueHistory = Array.from(
+          new Map(mappedHistory.map((item) => [item.id, item])).values(),
         );
 
-        // Urutkan dari pertandingan terbaru.
-        mappedHistory.sort((a, b) => b.id - a.id);
+        uniqueHistory.sort((a, b) => b.id - a.id);
 
         if (isMounted) {
-          setHistory(mappedHistory);
+          setHistory(uniqueHistory);
         }
       } catch (err) {
         if (isMounted) {
           setError(
             err instanceof Error
               ? err.message
-              : "Terjadi kesalahan saat mengambil riwayat"
+              : "Terjadi kesalahan saat mengambil riwayat",
           );
         }
       } finally {
@@ -333,8 +424,7 @@ export function TournamentHistory({
         .toLowerCase()
         .includes(search.toLowerCase().trim());
 
-      const matchYear =
-        year === "semua" || item.year === Number(year);
+      const matchYear = year === "semua" || item.year === Number(year);
 
       return matchSearch && matchYear;
     });
@@ -342,7 +432,7 @@ export function TournamentHistory({
 
   const totalPages = Math.max(
     1,
-    Math.ceil(filteredHistory.length / HISTORY_PAGE_SIZE)
+    Math.ceil(filteredHistory.length / HISTORY_PAGE_SIZE),
   );
 
   const safePage = Math.min(page, totalPages);
@@ -350,41 +440,41 @@ export function TournamentHistory({
 
   const currentHistory = filteredHistory.slice(
     startIndex,
-    startIndex + HISTORY_PAGE_SIZE
+    startIndex + HISTORY_PAGE_SIZE,
   );
 
   const years = Array.from(
-    new Set(history.map((item) => item.year).filter(Boolean))
+    new Set(history.map((item) => item.year).filter(Boolean)),
   ).sort((a, b) => b - a);
 
   return (
     <section className="mt-12">
-      <div className="flex flex-wrap items-center justify-between gap-4">
+      <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
         <h2 className="text-2xl font-bold text-[#263D50]">
           TOURNAMENT HISTORY
         </h2>
 
-        <div className="flex flex-wrap gap-3">
-          <SearchInput
-            value={search}
-            onChange={(value) => {
-              setSearch(value);
-              setPage(1);
-            }}
-            placeholder="Cari Turnamen..."
-          />
+        <div className="flex w-full flex-col gap-3 sm:flex-row lg:w-auto">
+          <div className="w-full sm:w-[360px]">
+            <SearchInput
+              value={search}
+              onChange={(value) => {
+                setSearch(value);
+                setPage(1);
+              }}
+              placeholder="Cari Turnamen..."
+            />
+          </div>
 
-          <div className="relative">
-            <select
-              value={year}
+          <div className="relative w-full sm:w-[145px]">
+            <select value={year}
               onChange={(e) => {
                 setYear(e.target.value);
                 setPage(1);
               }}
-              className="h-9 w-32 appearance-none rounded-full border border-gray-200 bg-white px-4 pr-9 text-xs text-[#263D50] outline-none focus:border-[#C06D6D]"
+              className="h-11 w-full appearance-none rounded-full border border-[#E1E5E8] bg-white px-4 pr-10 text-sm text-[#263D50] outline-none transition hover:border-[#B9C1C7] focus:border-[#914747] focus:ring-2 focus:ring-[#914747]/10"
             >
-              <option value="semua">Tahun</option>
-
+              <option value="semua">Semua Tahun</option>
               {years.map((item) => (
                 <option key={item} value={item}>
                   {item}
@@ -392,10 +482,7 @@ export function TournamentHistory({
               ))}
             </select>
 
-            <ChevronDown
-              size={16}
-              className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-[#263D50]"
-            />
+            <ChevronDown size={17} className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-[#263D50]"/>
           </div>
         </div>
       </div>
@@ -405,28 +492,17 @@ export function TournamentHistory({
           <table className="w-full border-collapse">
             <thead>
               <tr className="border-b border-[#8795A1] text-left text-sm text-[#263D50]">
-                <th className="px-4 py-3 font-medium">
-                  TURNAMEN
-                </th>
-                <th className="px-4 py-3 font-medium">
-                  TANGGAL
-                </th>
-                <th className="px-4 py-3 font-medium">
-                  HASIL
-                </th>
-                <th className="px-4 py-3 font-medium">
-                  POSISI AKHIR
-                </th>
+                <th className="px-4 py-3 font-medium">TURNAMEN</th>
+                <th className="px-4 py-3 font-medium">TANGGAL</th>
+                <th className="px-4 py-3 font-medium">HASIL</th>
+                <th className="px-4 py-3 font-medium">POSISI AKHIR</th>
               </tr>
             </thead>
 
             <tbody>
               {loading ? (
                 <tr>
-                  <td
-                    colSpan={4}
-                    className="py-12 text-center text-sm text-[#9BA3AA]"
-                  >
+                  <td colSpan={4} className="py-12 text-center text-sm text-[#9BA3AA]">
                     Memuat riwayat turnamen...
                   </td>
                 </tr>
@@ -441,20 +517,10 @@ export function TournamentHistory({
                 </tr>
               ) : currentHistory.length > 0 ? (
                 currentHistory.map((item) => (
-                  <tr
-                    key={item.id}
-                    className="border-b border-gray-200 text-sm text-[#263D50]"
-                  >
-                    <td className="px-4 py-3 font-semibold">
-                      {item.tournament}
-                    </td>
-
-                    <td className="px-4 py-3 font-semibold">
-                      {item.date}
-                    </td>
-
-                    <td
-                      className={`px-4 py-3 font-semibold ${
+                  <tr key={item.id} className="border-b border-gray-200 text-sm text-[#263D50]">
+                    <td className="px-4 py-3 font-semibold">{item.tournament}</td>
+                    <td className="px-4 py-3 font-semibold">{item.date}</td>
+                    <td className={`px-4 py-3 font-semibold ${
                         item.result === "Menang"
                           ? "text-[#186049]"
                           : item.result === "Kalah"
@@ -464,18 +530,12 @@ export function TournamentHistory({
                     >
                       {item.result}
                     </td>
-
-                    <td className="px-4 py-3 font-semibold">
-                      {item.position}
-                    </td>
+                    <td className="px-4 py-3 font-semibold">{item.position}</td>
                   </tr>
                 ))
               ) : (
                 <tr>
-                  <td
-                    colSpan={4}
-                    className="py-12 text-center text-sm text-[#9BA3AA]"
-                  >
+                  <td colSpan={4} className="py-12 text-center text-sm text-[#9BA3AA]">
                     Riwayat turnamen tidak ditemukan.
                   </td>
                 </tr>

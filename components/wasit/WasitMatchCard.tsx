@@ -1,4 +1,3 @@
-
 "use client";
 
 import Link from "next/link";
@@ -68,8 +67,6 @@ export default function WasitMatchCard({
   index: number;
 }) {
   const role = normalizeRole(match.refereeRole);
-
-  // Hanya Wasit Utama yang boleh mengelola pertandingan.
   const canManageLiveScore = role === "wasit utama";
 
   const card = (
@@ -80,7 +77,6 @@ export default function WasitMatchCard({
           : ""
       }`}
     >
-      {/* HEADER */}
       <div className="border-b border-[#E8EBEC] bg-[#E9EEF0] px-5 py-4">
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0">
@@ -93,9 +89,7 @@ export default function WasitMatchCard({
             </p>
           </div>
 
-          <span
-            className={`shrink-0 rounded-md px-2.5 py-1.5 text-[10px] font-semibold ${statusStyle[match.status]}`}
-          >
+          <span className={`shrink-0 rounded-md px-2.5 py-1.5 text-[10px] font-semibold ${statusStyle[match.status]}`}>
             {match.status}
           </span>
         </div>
@@ -113,7 +107,6 @@ export default function WasitMatchCard({
         </div>
       </div>
 
-      {/* PEMAIN */}
       <div className="grid grid-cols-[1fr_36px_1fr] items-center gap-2 px-5 py-6">
         <div className="min-w-0">
           <div className="mb-3 flex h-9 w-9 items-center justify-center rounded-lg bg-[#E9EEF0] text-xs font-bold text-[#526D7D]">
@@ -148,25 +141,12 @@ export default function WasitMatchCard({
         </div>
       </div>
 
-      {/* INFORMASI */}
       <div className="mx-4 space-y-3 rounded-xl border border-[#E8EBEC] bg-[#F8F9F8] p-4">
-        <InfoItem
-          icon={<FiCalendar size={15} />}
-          value={match.date}
-        />
-
-        <InfoItem
-          icon={<FiClock size={15} />}
-          value={match.time}
-        />
-
-        <InfoItem
-          icon={<FiMapPin size={15} />}
-          value={match.court}
-        />
+        <InfoItem icon={<FiCalendar size={15} />} value={match.date}/>
+        <InfoItem icon={<FiClock size={15} />} value={match.time}/>
+        <InfoItem icon={<FiMapPin size={15} />} value={match.court}/>
       </div>
 
-      {/* ACTION KHUSUS WASIT UTAMA */}
       {canManageLiveScore && (
         <div className="p-4">
           <div
@@ -189,11 +169,9 @@ export default function WasitMatchCard({
     </article>
   );
 
-  // Wasit Utama: kartu dapat dibuka.
   if (canManageLiveScore) {
     return (
-      <Link
-        href={`/wasit/live-score/${match.id}`}
+      <Link href={`/wasit/live-score/${match.id}`}
         className="group block rounded-2xl outline-none focus-visible:ring-2 focus-visible:ring-[#8A3439] focus-visible:ring-offset-4"
         aria-label={`Buka pertandingan ${match.tournament}: ${match.player1} melawan ${match.player2}`}
       >
@@ -202,6 +180,6 @@ export default function WasitMatchCard({
     );
   }
 
-  // Hakim Garis / Service Judge: hanya informasi jadwal.
+  // hakim garis / srvice judge gabisa buka
   return <div className="block rounded-2xl">{card}</div>;
 }

@@ -138,12 +138,7 @@ function TournamentCard({ tournament, button }: {
 }) {
   return (
     <div className="flex min-h-[130px] gap-3 rounded-xl bg-white p-3.5 shadow-[0_3px_12px_rgba(0,0,0,0.12)] sm:gap-4 sm:p-4">
-      <Image
-        src={tournament.image}
-        alt={tournament.name}
-        width={130}
-        height={105}
-        unoptimized
+      <Image src={tournament.image} alt={tournament.name} width={130} height={105} unoptimized
         className="h-[100px] w-[110px] shrink-0 rounded-md object-cover sm:h-[105px] sm:w-[130px]"
       />
 
